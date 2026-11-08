@@ -1,0 +1,78 @@
+# ==============================================================================
+# Scam Gak? - Git Ignore Policy
+# Standard Developer & Enterprise Security Configuration
+# ==============================================================================
+
+# Environment & Local Secrets (NEVER COMMIT)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.cert
+
+# PHP Runtime Storage & Local Data
+storage/*
+!storage/.htaccess
+!storage/.gitkeep
+!storage/sessions/
+storage/sessions/*
+!storage/sessions/.gitkeep
+!storage/cache/
+storage/cache/*
+!storage/cache/.gitkeep
+!storage/logs/
+storage/logs/*
+!storage/logs/.gitkeep
+*.log
+
+# Archives & Temporary Build Dumps
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.bak
+*.tmp
+temp_*
+*.swp
+*~
+
+# Python Bytecode & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# AI Agent Third-Party Artifacts & Knowledge Graph Cache
+graphify-out/
+.superpowers/
+.opencode/
+.agents/teamwork/
+.agents/workflows/
+.agents/ecc-install-state.json
+.agents/skills/*
+!.agents/skills/indonesian-scam-nlu-triage/
+!.agents/skills/native-php-mvc-craft/
+
+# Operating System Metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# IDE & Editor Configurations
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+nbproject/
+.project

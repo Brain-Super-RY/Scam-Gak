@@ -1,0 +1,2 @@
+# Cegah akses langsung ke sesi, cache, dan log dari web browser
+Require all denied

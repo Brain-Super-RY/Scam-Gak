@@ -1,0 +1,87 @@
+/* Hallmark · v2.0.0 · modern-minimal · job: check */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: S, civic utility; led with instant check interface and real reporting directory */
+/* Design tokens Scam Gak? — Figma "Lux Civic" & Minimalist Architecture (Light & Dark Mode). */
+:root {
+  color-scheme: light;
+  --color-primary: #8D4B00;
+  --color-primary-dark: #703b00;
+  --color-primary-soft: #F2F3FF;
+  --color-link: #8D4B00;
+  --color-link-hover: #703b00;
+  --color-ring: rgba(141, 75, 0, 0.25);
+  --color-bg: #FAF8FF;
+  --color-card: #ffffff;
+  --color-surface: #F2F3FF;
+  --color-surface-subtle: #EAEDFF;
+  --color-header-bg: rgba(250, 248, 255, 0.92);
+  --color-text: #131B2E;
+  --color-text-secondary: #283044;
+  --color-text-muted: #554336;
+  --color-border: rgba(219, 194, 176, 0.30);
+  --color-border-subtle: #E2E7FF;
+  --color-border-strong: rgba(219, 194, 176, 0.50);
+  --color-brand: #8D4B00;
+  --color-on-brand: #ffffff;
+  --color-safe: #006D30;
+  --color-safe-bg: rgba(146, 245, 164, 0.30);
+  --color-safe-border: rgba(0, 109, 48, 0.25);
+  --color-safe-icon: #006D30;
+  --color-warn: #8D4B00;
+  --color-warn-bg: #FFDCC5;
+  --color-warn-border: rgba(141, 75, 0, 0.25);
+  --color-warn-icon: #8D4B00;
+  --color-danger: #B80938;
+  --color-danger-bg: #FFDADB;
+  --color-danger-border: rgba(184, 9, 56, 0.25);
+  --color-danger-icon: #B80938;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'Segoe UI Mono', Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+  --content-width: 1280px;
+  --tap: 48px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #f59e0b;
+  --color-primary-dark: #d97706;
+  --color-primary-soft: #27272a;
+  --color-link: #f59e0b;
+  --color-link-hover: #fbbf24;
+  --color-ring: rgba(245, 158, 11, 0.35);
+  --color-bg: #121215;
+  --color-card: #18181b;
+  --color-surface: #202025;
+  --color-surface-subtle: #27272f;
+  --color-header-bg: rgba(18, 18, 21, 0.92);
+  --color-text: #fafafa;
+  --color-text-secondary: #e4e4e7;
+  --color-text-muted: #a1a1aa;
+  --color-border: #2e2e38;
+  --color-border-subtle: #383844;
+  --color-border-strong: #4f4f5f;
+  --color-brand: #f59e0b;
+  --color-on-brand: #121215;
+  --color-safe: #4ade80;
+  --color-safe-bg: rgba(74, 222, 128, 0.15);
+  --color-safe-border: rgba(74, 222, 128, 0.30);
+  --color-safe-icon: #4ade80;
+  --color-warn: #fbbf24;
+  --color-warn-bg: rgba(251, 191, 36, 0.15);
+  --color-warn-border: rgba(251, 191, 36, 0.30);
+  --color-warn-icon: #fbbf24;
+  --color-danger: #fb7185;
+  --color-danger-bg: rgba(251, 113, 133, 0.15);
+  --color-danger-border: rgba(251, 113, 133, 0.30);
+  --color-danger-icon: #fb7185;
+}

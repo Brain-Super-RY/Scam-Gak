@@ -1,0 +1,3 @@
+text,label,category,source,label_a,label_b
+"[CONTOH - hapus baris ini] Selamat Anda menang undian, kirim kode OTP ke nomor ini.",scam,hadiah_undian,contoh,scam,scam
+"[CONTOH - hapus baris ini] Besok rapat jam 10 di perpustakaan ya.",bukan_scam,pesan_biasa,contoh,bukan_scam,bukan_scam

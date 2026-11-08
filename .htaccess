@@ -1,0 +1,12 @@
+# Untuk XAMPP/shared hosting bila folder proyek langsung dibuka (tanpa virtual host ke /public).
+# Disarankan tetap mengarahkan document root ke folder public/.
+Options -Indexes
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^(app|config|database|docs|storage|tests)(/|$) - [F,L]
+RewriteRule ^$ public/ [L]
+RewriteRule ^((?!public/).*)$ public/$1 [L]

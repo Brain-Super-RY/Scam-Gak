@@ -1,0 +1,12 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "instructions": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/HANDOVER.md",
+        "docs/dataset-guidelines.md"
+    ],
+    "environment": {
+        "PHP_CLI": "C:\\Program Files\\PHP\\current\\php.exe"
+    }
+}
