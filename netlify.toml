@@ -62,20 +62,27 @@
   to = "/daftar.html"
   status = 200
 
+# Admin Gatekeeper Stealth 404 (Sesuai AdminGatekeeper invariant - cegah eksposur panel admin di CDN statis)
 [[redirects]]
-  from = "/admin/masuk"
-  to = "/admin/masuk.html"
-  status = 200
+  from = "/admin/*"
+  to = "/404.html"
+  status = 404
 
 [[redirects]]
   from = "/admin"
-  to = "/admin/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404
 
 [[redirects]]
   from = "/pintu-rahasia"
-  to = "/admin/masuk.html"
-  status = 200
+  to = "/404.html"
+  status = 404
+
+# 404 Fallback
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
 
 # Security Headers (Strict CSP, Anti-Clickjacking, MIME protection)
 [[headers]]

@@ -118,13 +118,19 @@ exportView('result', [
     'loggedIn'  => false,
 ], BASE_PATH . '/public/hasil.html', '/hasil');
 
-// 7. Masuk Akun Pengguna (/masuk)
+// 7. Halaman Stealth 404 Not Found (Sesuai AdminGatekeeper)
+exportView('404', [
+    'title'   => 'Halaman tidak ditemukan',
+    'appName' => config('app')['name'],
+], BASE_PATH . '/public/404.html', '/404');
+
+// 8. Masuk Akun Pengguna (/masuk)
 exportView('auth/login', [
     'title'     => 'Masuk',
     'dbEnabled' => false,
 ], BASE_PATH . '/public/masuk.html', '/masuk');
 
-// 8. Daftar Akun Pengguna (/daftar)
+// 9. Daftar Akun Pengguna (/daftar)
 exportView('auth/register', [
     'title'     => 'Daftar Akun',
     'errors'    => [],
@@ -132,42 +138,5 @@ exportView('auth/register', [
     'old_email' => '',
     'dbEnabled' => false,
 ], BASE_PATH . '/public/daftar.html', '/daftar');
-
-// 9. Masuk Admin (/admin/masuk)
-exportView('admin/login', [
-    'title'     => 'Masuk Admin',
-    'dbEnabled' => false,
-], BASE_PATH . '/public/admin/masuk.html', '/admin/masuk');
-
-// 10. Dasbor Pengelola Admin (/admin)
-$stats = [
-    'checks_total' => 1246,
-    'checks_today' => 38,
-    'checks_7d'    => 245,
-    'feedback_all' => 434,
-    'feedback_yes' => 395,
-    'levels'       => [
-        'low'    => 382,
-        'medium' => 241,
-        'high'   => 623,
-    ],
-    'dataset'      => [
-        'scam'       => 785,
-        'bukan_scam' => 461,
-    ],
-    'rules_active' => 20,
-    'sus_mean'     => 84.6,
-    'sus_count'    => 164,
-    'recent_checks' => [],
-];
-
-exportView('admin/dashboard', [
-    'title' => 'Dasbor Admin',
-    'admin' => [
-        'username' => 'admin',
-        'role'     => 'superadmin',
-    ],
-    'stats' => $stats,
-], BASE_PATH . '/public/admin/index.html', '/admin', 'admin/layout');
 
 echo "\nSemua halaman statis berhasil diekspor ke folder public/!\n";
