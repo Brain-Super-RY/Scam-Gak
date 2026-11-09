@@ -866,6 +866,61 @@
     deliverNextBubble();
   }
 
+  function adaptSupabaseNode(d) {
+    if (!d) return null;
+    var isEmergency = d.urgency === 'critical' || d.urgency === 'high' || Boolean(d.ai_takeover);
+    var contacts = [];
+    if (Array.isArray(d.official_contacts)) {
+      for (var ci = 0; ci < d.official_contacts.length; ci++) {
+        var c = d.official_contacts[ci];
+        var val = c.contact || '';
+        var isTel = /^[0-9\s\-\/\+]+$/.test(val);
+        var isUrl = /^https?:\/\//i.test(val);
+        contacts.push({
+          label: c.entity || c.channel || 'Kontak',
+          value: val,
+          href: isTel ? ('tel:' + val.replace(/[^\d+]/g, '')) : val,
+          type: isTel ? 'tel' : (isUrl ? 'link' : '')
+        });
+      }
+    }
+
+    var steps = [];
+    if (Array.isArray(d.immediate_actions)) {
+      for (var si = 0; si < d.immediate_actions.length; si++) {
+        var a = d.immediate_actions[si];
+        steps.push((a.title ? a.title + ': ' : '') + (a.detail || ''));
+      }
+    }
+
+    var options = [];
+    if (Array.isArray(d.quick_options)) {
+      for (var oi = 0; oi < d.quick_options.length; oi++) {
+        var o = d.quick_options[oi];
+        options.push({
+          label: o.label || 'Lanjut',
+          next: o.target_node || o.next || 'root',
+          icon: 'arrow-right'
+        });
+      }
+    }
+
+    return {
+      id: d.node_id || 'root',
+      title: d.ai_takeover ? 'AI Takeover Otomatis' : 'Asisten Panduan Darurat',
+      badge: d.ai_takeover ? 'AI Takeover' : (isEmergency ? 'Darurat' : 'Siaga'),
+      message: d.calm_message || d.reply || 'Silakan ikuti petunjuk tindakan cepat berikut.',
+      meta_label: d.ai_takeover ? 'Asisten • AI Takeover Otomatis' : 'Asisten • Panduan Darurat',
+      action_card: contacts.length > 0 ? {
+        title: 'Kontak Resmi Penanganan',
+        contacts: contacts,
+        note: (d.official_contacts[0] && d.official_contacts[0].notes) || ''
+      } : null,
+      steps: steps.length > 0 ? steps : null,
+      options: options
+    };
+  }
+
   function handleOptionSelect(nextNode, label) {
     clearRenderTimers();
 
@@ -923,13 +978,21 @@
     bodyParams.append('current_node', currentNode);
     bodyParams.append('next_node', nextNode);
 
-    fetch('/asisten?format=json', {
+    var isStaticHost = window.location.hostname.endsWith('netlify.app') || window.location.protocol === 'file:' || Boolean(window.__SCAM_GAK_STATIC);
+    var endpoint = isStaticHost ? '/api/assistant' : '/asisten?format=json';
+
+    var fetchHeaders = isStaticHost
+      ? { 'Accept': 'application/json', 'Content-Type': 'application/json' }
+      : { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' };
+
+    var fetchBody = isStaticHost
+      ? JSON.stringify({ node_id: nextNode, current_node: currentNode })
+      : bodyParams.toString();
+
+    fetch(endpoint, {
       method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
-      },
-      body: bodyParams.toString()
+      headers: fetchHeaders,
+      body: fetchBody
     })
       .then(function (res) {
         if (!res.ok) {
@@ -938,8 +1001,14 @@
         return res.json();
       })
       .then(function (data) {
-        if (!data || !data.success || !data.node) {
+        if (!data || !data.success) {
           throw new Error('Invalid payload');
+        }
+        if (!data.node && data.data) {
+          data.node = adaptSupabaseNode(data.data);
+        }
+        if (!data.node) {
+          throw new Error('Invalid node');
         }
         fetchedData = data;
         tryProceed();
@@ -1022,13 +1091,21 @@
       tryProceed();
     }, 220);
 
-    fetch('/asisten?format=json', {
+    var isStaticHost = window.location.hostname.endsWith('netlify.app') || window.location.protocol === 'file:' || Boolean(window.__SCAM_GAK_STATIC);
+    var endpoint = isStaticHost ? '/api/assistant' : '/asisten?format=json';
+
+    var fetchHeaders = isStaticHost
+      ? { 'Accept': 'application/json', 'Content-Type': 'application/json' }
+      : { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' };
+
+    var fetchBody = isStaticHost
+      ? JSON.stringify({ message: trimmed, node_id: currentNode, current_node: currentNode })
+      : bodyParams.toString();
+
+    fetch(endpoint, {
       method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
-      },
-      body: bodyParams.toString()
+      headers: fetchHeaders,
+      body: fetchBody
     })
       .then(function (res) {
         if (!res.ok) {
@@ -1037,8 +1114,14 @@
         return res.json();
       })
       .then(function (data) {
-        if (!data || !data.success || !data.node) {
+        if (!data || !data.success) {
           throw new Error('Invalid payload');
+        }
+        if (!data.node && data.data) {
+          data.node = adaptSupabaseNode(data.data);
+        }
+        if (!data.node) {
+          throw new Error('Invalid node');
         }
         fetchedData = data;
         tryProceed();

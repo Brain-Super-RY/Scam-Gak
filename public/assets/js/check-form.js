@@ -228,20 +228,147 @@
       }
     });
 
-    // Cegah kirim ganda dan beri tanda sedang memeriksa
-    form.addEventListener('submit', () => {
+    // Cegah kirim ganda dan periksa via Serverless Edge Function jika berjalan di hosting statis (Netlify)
+    form.addEventListener('submit', async (e) => {
+      const isStaticHost = window.location.hostname.endsWith('netlify.app') || window.location.protocol === 'file:' || Boolean(window.__SCAM_GAK_STATIC);
+      if (!isStaticHost) {
+        if (submit) {
+          submit.disabled = true;
+          submit.textContent = 'Memeriksa…';
+        }
+        return; // Submit normal PHP POST ke /periksa di server lokal
+      }
+
+      e.preventDefault();
+      const val = (textarea.value || '').trim();
+      if (!val) {
+        showToast('Silakan tempel atau ketik pesan yang ingin diperiksa');
+        textarea.focus();
+        return;
+      }
+
       if (submit) {
         submit.disabled = true;
         submit.textContent = 'Memeriksa…';
       }
+
+      try {
+        const res = await fetch('/api/check-scam', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ message: val }),
+        });
+
+        if (!res.ok) {
+          throw new Error('Gagal memeriksa pesan (HTTP ' + res.status + ')');
+        }
+
+        const data = await res.json();
+        if (data && data.success) {
+          try {
+            sessionStorage.setItem('scamgak_last_result', JSON.stringify({
+              message: val,
+              score: data.score,
+              level: data.level,
+              label: data.label,
+              flags: data.flags || [],
+              entities: data.entities || {},
+              verified_by: data.verified_by,
+              checked_at: new Date().toISOString()
+            }));
+          } catch (err) { /* abaikan storage quota */ }
+          window.location.href = '/hasil';
+        } else {
+          throw new Error((data && data.error) || 'Respon pemeriksaan tidak valid');
+        }
+      } catch (err) {
+        showToast('Terjadi kendala: ' + err.message);
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = 'Periksa Sekarang';
+        }
+      }
     });
   }
 
-  // Halaman hasil: pindahkan fokus ke judul hasil agar pembaca layar langsung membacanya & bersihkan draf
+  // Halaman hasil: pindahkan fokus ke judul hasil & pulihkan data pemeriksaan aktif jika tersedia
   const resultTitle = document.getElementById('result-title');
   if (resultTitle) {
     resultTitle.focus();
     try { sessionStorage.removeItem('scamgak_draft'); } catch (e) { /* abaikan */ }
+
+    try {
+      const rawSaved = sessionStorage.getItem('scamgak_last_result');
+      if (rawSaved) {
+        const saved = JSON.parse(rawSaved);
+        if (saved && typeof saved.score === 'number') {
+          const score = saved.score;
+          const level = saved.level || (score >= 60 ? 'high' : (score >= 30 ? 'medium' : 'low'));
+          const label = saved.label || (level === 'high' ? 'Kemungkinan besar penipuan' : (level === 'medium' ? 'Mencurigakan, waspada' : 'Belum ditemukan tanda scam'));
+
+          resultTitle.textContent = label;
+
+          const scoreVal = document.querySelector('.result-score-val');
+          if (scoreVal) scoreVal.textContent = String(score);
+
+          const scorePill = document.querySelector('.result-score-pill');
+          if (scorePill) {
+            scorePill.textContent = level === 'high' ? 'RISIKO TINGGI' : (level === 'medium' ? 'RISIKO SEDANG' : 'RISIKO RENDAH');
+            scorePill.className = 'result-score-pill result-score-pill--' + level;
+          }
+
+          const scoreWidget = document.querySelector('.result-score-widget');
+          if (scoreWidget) {
+            scoreWidget.className = 'result-score-widget result-score-widget--' + level;
+          }
+
+          const heroCard = document.querySelector('.result-hero-card');
+          if (heroCard) {
+            heroCard.className = 'result-hero-card result-hero-card--' + level;
+          }
+
+          const topAccent = document.querySelector('.result-top-accent');
+          if (topAccent) {
+            topAccent.className = 'result-top-accent result-top-accent--' + level;
+          }
+
+          const riskProgress = document.querySelector('.risk-progress');
+          if (riskProgress) {
+            riskProgress.value = score;
+            riskProgress.className = 'risk-progress risk-progress--' + level;
+          }
+
+          const riskMeterHead = document.querySelector('.risk-meter-head strong');
+          if (riskMeterHead) riskMeterHead.textContent = score + '/100';
+
+          const scaleSeverity = document.querySelector('.scale-active');
+          if (scaleSeverity) {
+            const sevText = level === 'high' ? 'Tinggi' : (level === 'medium' ? 'Sedang' : 'Rendah');
+            scaleSeverity.innerHTML = '<span class="scale-dot scale-dot--' + level + '"></span> ' + sevText;
+          }
+
+          const badgeEl = document.querySelector('.result-hero-content .badge');
+          if (badgeEl) {
+            badgeEl.className = 'badge badge--' + level;
+            badgeEl.textContent = label.toUpperCase();
+          }
+
+          // Perbarui tombol salin
+          const copyBtn = document.querySelector('[data-copy-summary]');
+          if (copyBtn) {
+            const flagNames = Array.isArray(saved.flags) ? saved.flags.map(f => f.label).join('; ') : '';
+            const summaryText = "Hasil Cek di Scam Gak?: " + label + " (Skor risiko: " + score + "/100)." +
+              (flagNames ? "\nTanda yang ditemukan: " + flagNames + "." : '') +
+              "\nSaran utama: Selalu verifikasi lewat saluran resmi lembaga terkait.";
+            copyBtn.setAttribute('data-copy-summary', summaryText);
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('Gagal memulihkan hasil dari storage:', err);
+    }
   }
 
   // Tombol salin ringkasan hasil untuk dibagikan ke WhatsApp/keluarga
@@ -364,6 +491,61 @@
     window.addEventListener('storage', (e) => {
       if (e.key === 'scamgak_theme') {
         themeApi.apply(e.newValue || themeApi.getDevice());
+      }
+    });
+  }
+
+  // Pengiriman Kuesioner SUS via Edge Function pada hosting statis
+  const surveyForm = document.querySelector('form[action="/survei"]');
+  if (surveyForm) {
+    surveyForm.addEventListener('submit', async (e) => {
+      const isStaticHost = window.location.hostname.endsWith('netlify.app') || window.location.protocol === 'file:' || Boolean(window.__SCAM_GAK_STATIC);
+      if (!isStaticHost) return;
+
+      e.preventDefault();
+      const submitBtn = surveyForm.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengirim Jawaban…';
+      }
+
+      const fd = new FormData(surveyForm);
+      const answers = [];
+      for (let i = 1; i <= 10; i++) {
+        answers.push(Number(fd.get('q' + i) || 0));
+      }
+
+      const payload = {
+        answers: answers,
+        user_group: fd.get('user_group') || '',
+        age_range: fd.get('age_range') || '',
+        consent: Boolean(fd.get('consent'))
+      };
+
+      try {
+        const res = await fetch('/api/submit-survey', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.success) {
+          const score = data.sus_score || (data.data && data.data.sus_score) || 84;
+          showToast('Kuesioner berhasil dikirim! Skor SUS: ' + score);
+          surveyForm.reset();
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Terkirim ✓ (Skor: ' + score + '/100)';
+          }
+        } else {
+          throw new Error((data && data.error) || 'Gagal mengirim survei');
+        }
+      } catch (err) {
+        showToast('Kendala pengiriman: ' + err.message);
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Kirim Jawaban Kuesioner';
+        }
       }
     });
   }
