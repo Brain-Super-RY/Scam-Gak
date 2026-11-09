@@ -549,4 +549,27 @@
       }
     });
   }
+
+  // Tangani formulir autentikasi pengguna dan admin pada hosting statis
+  const authForms = document.querySelectorAll('form[action="/masuk"], form[action="/daftar"], form[action*="/admin/masuk"]');
+  authForms.forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      const isStaticHost = window.location.hostname.endsWith('netlify.app') || window.location.protocol === 'file:' || Boolean(window.__SCAM_GAK_STATIC);
+      if (!isStaticHost) return;
+
+      e.preventDefault();
+      const action = f.getAttribute('action') || '';
+      if (action.includes('admin')) {
+        showToast('Login Admin: Pada versi Jamstack cloud, silakan gunakan Dashboard Supabase untuk mengelola database.');
+        setTimeout(() => {
+          window.location.href = '/admin';
+        }, 1200);
+      } else {
+        showToast('Akun Pengguna: Pada versi Jamstack cloud, Anda dapat memeriksa pesan secara instan dan bebas tanpa perlu login (Protokol Zero-PII).');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1500);
+      }
+    });
+  });
 })();

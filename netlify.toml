@@ -52,6 +52,31 @@
   to = "/survei.html"
   status = 200
 
+[[redirects]]
+  from = "/masuk"
+  to = "/masuk.html"
+  status = 200
+
+[[redirects]]
+  from = "/daftar"
+  to = "/daftar.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/masuk"
+  to = "/admin/masuk.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/pintu-rahasia"
+  to = "/admin/masuk.html"
+  status = 200
+
 # Security Headers (Strict CSP, Anti-Clickjacking, MIME protection)
 [[headers]]
   for = "/*"
