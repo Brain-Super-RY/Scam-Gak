@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 $baseUrl = 'http://localhost:8000';
 $baseDir = dirname(__DIR__);
+require_once $baseDir . '/app/bootstrap.php';
+$adminGateKey = \App\Helpers\AdminGatekeeper::gateKey();
 $logFile = $baseDir . '/storage/php-error.log';
 $sessionsDir = $baseDir . '/storage/sessions';
 
@@ -382,7 +384,8 @@ $allRoutesPassed = true;
 $routeDetails = [];
 
 foreach ($publicRoutes as $route => $expectedSnippet) {
-    $res = httpRequest($baseUrl . $route);
+    $routeHeaders = str_starts_with($route, '/admin') ? ['X-Admin-Gate-Key' => $adminGateKey] : [];
+    $res = httpRequest($baseUrl . $route, 'GET', $routeHeaders);
     $statusOk = ($res['status'] === 200);
     $csp = $res['headers']['content-security-policy'] ?? '';
     $cspOk = str_contains($csp, "default-src 'self'");
@@ -393,7 +396,7 @@ foreach ($publicRoutes as $route => $expectedSnippet) {
         $routeDetails[] = "{$route}: Status={$res['status']} (expected 200), CSP=" . ($cspOk ? 'OK' : 'MISSING') . ", Snippet=" . ($bodyOk ? 'OK' : 'MISSING');
     }
 }
-report($allRoutesPassed, "7.1 Public Endpoints & Strict CSP Enforceability (" . count($publicRoutes) . " routes)", empty($routeDetails) ? "All 7 public routes returned HTTP 200 with strict CSP headers." : implode('; ', $routeDetails));
+report($allRoutesPassed, "7.1 Public Endpoints & Strict CSP Enforceability (" . count($publicRoutes) . " routes)", empty($routeDetails) ? "All 7 routes returned HTTP 200 (with X-Admin-Gate-Key for /admin/masuk) and strict CSP headers." : implode('; ', $routeDetails));
 
 // ===================================================================
 // PART 8: Final Log Cleanliness Audit

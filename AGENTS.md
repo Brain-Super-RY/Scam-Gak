@@ -4,7 +4,6 @@
 > Dokumen pendukung penting:
 > - [`CLAUDE.md`](CLAUDE.md) — Status terkini & 8 masalah terbuka yang harus diselesaikan
 > - [`docs/HANDOVER.md`](docs/HANDOVER.md) — Laporan teknis lengkap & rincian checklist
-> - [`docs/SESSION_HISTORY.md`](docs/SESSION_HISTORY.md) — Transkrip lengkap sesi percakapan sebelumnya
 > - [`docs/dataset-guidelines.md`](docs/dataset-guidelines.md) — Panduan dataset & batasan data uji
 
 ---
@@ -21,7 +20,7 @@
     4. `assistant`: `https://xunpugkmakjrsazlrsxr.supabase.co/functions/v1/assistant`
 - **PHP**: `PHP 8.5.12 NTS x64` (`C:\Program Files\PHP\current\php.exe` default di PATH, ekstensi `pdo_mysql` & `pdo_pgsql` aktif, dual-driver native).
 - **Development Server**: `php -S localhost:8000 -t public public/index.php`.
-- **Git**: Komputer pengguna belum terpasang Git di PATH. Jangan berasumsi perintah `git` tersedia.
+- **Git**: Git terpasang di PATH (`git` tersedia untuk diff, status, dan manajemen versi).
 
 ---
 
@@ -40,16 +39,19 @@
 Semua pengujian berikut telah terverifikasi **100% PASS** di PHP 8.5.12:
 
 ```bash
-php tests/test_runtime_integrity.php           # 6/6 PASS (152 file PHP bebas galat sintaks/deprekasi, 20 aturan seeded)
-php tests/unit/run_unit_tests.php              # 37/37 PASS (sanitasi, PII mask, scoring, NaiveBayes, SUS, EntityExtractor, LinkScanner, BotShield)
+php tests/test_runtime_integrity.php           # 6/6 PASS (145 file PHP bebas galat sintaks/deprekasi, 20 aturan seeded)
+php tests/unit/run_unit_tests.php              # 40/40 PASS (sanitasi, PII mask, scoring, NaiveBayes, SUS, EntityExtractor, Typosquatting, LinkScanner, BotShield, OcrReader)
 php tests/unit/test_assistant_processor.php    # 158/158 PASS (AssistantEngine + AssistantCorpusClassifier 3.164 skenario + AssistantTakeoverEngine: 24+ intent krisis, multi-intent AI takeover synthesis, pelestarian konteks node_id)
 php tests/unit/test_assistant_tree.php         # 35/35 PASS (struktur 16 simpul pohon darurat, 55 opsi navigasi, validasi transisi)
-php tests/test_assistant_controller.php        # 91/91 PASS (controller /asisten, PRG 303, negosiasi konten JSON, proteksi CSRF, sesi multi-turn)
+php tests/test_assistant_controller.php        # 101/101 PASS (controller /asisten, PRG 303, negosiasi konten JSON, proteksi CSRF, sesi multi-turn)
 php tests/test_assistant_view.php              # 66/66 PASS (tampilan semantik, role="log", input bar chat, riwayat multi-turn, CSP)
 php tests/test_milestone4_ui_a11y.php          # 42/42 PASS (kontras WCAG AA/AAA, target sentuh 48px, tema gelap/terang, CSS < 25KB)
 php tests/test_all_pages_imk.php               # 143/143 PASS (audit tampilan, semantik IMK, kecepatan render < 35ms di 18 rute)
 php tests/test_nojs_fallback.php               # 40/40 PASS (progressive enhancement alur penuh & pohon keputusan asisten tanpa JavaScript)
 php tests/test_challenger_m4_m5_adversarial.php # 75/75 PASS (uji ReDoS, XSS escaping, konteks OTP sah vs phishing)
+php tests/test_admin_stealth_gatekeeper.php    # 19/19 PASS (stealth 404 /admin, anti-bypass UA, X-Admin-Gate-Key, /pintu-rahasia)
+php tests/test_security_audit.php              # 16/16 PASS (SSRF IPv6, anti-IP spoofing, user enumeration, RBAC, polyglot >1MB, CSV DDE)
+php tests/test_skills_integration.php          # 9/9 PASS (LinkScanner, WCAG skip-link/preload, BotShield A11y, copywriting anti-slop)
 php tests/test_supabase_live.php              # Verifikasi koneksi live Supabase PostgreSQL, RLS, 10 tabel, dan CRUD
 php tests/e2e/runner.php                       # 136/136 PASS (full 4-tier E2E functional & boundary test runner)
 php tests/audit_dataset.php                    # Laporan audit dataset & evaluasi akhir (korpus komposit v3 n=1.343)
@@ -79,8 +81,7 @@ php tests/analyze_sus.php                      # Pipa analisis statistik System 
    - **Integrasi Browser Built-in Gemini Nano AI (`window.ScamGakBrowserAI`)**: Menggunakan Chrome Prompt API lokal (`window.LanguageModel` / `window.ai.languageModel` di [`public/assets/js/assistant.js`](public/assets/js/assistant.js)) untuk pengayaan empati percakapan secara on-device tanpa ketergantungan API eksternal berbayar dan 100% patuh Strict CSP.
    - Bilah input `.chat-input-bar` terintegrasi dengan tombol pilihan cepat (*quick chips*), auto-scroll, proses mengetik satu per satu ala WhatsApp (`"Sedang mengetik pesan..."` pada header dan gelembung indikator `.chat-typing-indicator` sebelum tiap gelembung pesan/kartu), animasi masuk `@keyframes chatSlideUp` (`0.32s`), dan fallback 100% No-JS (PRG 303).
    - Dilengkapi project skills khusus di `.agents/skills/`: `indonesian-scam-nlu-triage` dan `native-php-mvc-craft`.
-   - Terverifikasi 0 anti-pattern Impeccable (desktop & mobile) dan CSS terkompilasi 24.712 bytes (< 25 KB).
+   - Terverifikasi 0 anti-pattern Impeccable (desktop & mobile) dan CSS terkompilasi 24.946 bytes (< 25 KB).
 6. **Tugas Tersisa**:
    - Pengujian HP fisik melalui IP LAN (`http://192.168.101.6:8000`).
-   - Pemasangan Git di sistem lokal pengguna untuk commit hash reproduksibilitas.
    - Persiapan staging / hosting publik (`storage/.htaccess` sudah aktif `Require all denied`).

@@ -409,8 +409,9 @@ assert_unit(
 // Uji gambar nyata jika ada berkas contoh
 $sampleImg = dirname(__DIR__, 2) . '/tests/fixtures/sample_ocr.png';
 if (!is_file($sampleImg)) {
-    // Cari sampel gambar pengguna yang sudah ada di workspace/brain
-    $userImages = glob('C:/Users/rizky/.gemini/antigravity/brain/*/.user_uploaded/*.png');
+    // Cari sampel gambar fallback di direktori pengguna lokal jika fixture tidak ditemukan
+    $homeDir = str_replace('\\', '/', (string) (getenv('USERPROFILE') ?: getenv('HOME') ?: ''));
+    $userImages = $homeDir !== '' ? glob($homeDir . '/.gemini/antigravity/brain/*/.user_uploaded/*.png') : [];
     if (!empty($userImages)) {
         $sampleImg = $userImages[0];
     }

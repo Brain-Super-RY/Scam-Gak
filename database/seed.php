@@ -79,8 +79,7 @@ if ($existingAdmin === null) {
     $adminId = Admin::create($defaultAdminUsername, $defaultAdminPassword);
     echo "[OK] Admin default '{$defaultAdminUsername}' berhasil dibuat dengan ID: {$adminId}.\n";
 } else {
-    Admin::updatePassword((int) $existingAdmin['id'], $defaultAdminPassword);
-    echo "[OK] Admin '{$defaultAdminUsername}' (ID: {$existingAdmin['id']}) kata sandi diperbarui ke default.\n";
+    echo "[OK] Admin '{$defaultAdminUsername}' (ID: {$existingAdmin['id']}) sudah ada; kata sandi dipertahankan.\n";
 }
 
 // 3. Verifikasi langsung ke tabel database

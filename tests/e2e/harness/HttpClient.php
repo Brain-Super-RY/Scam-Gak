@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\E2E\Harness;
 
+use App\Helpers\AdminGatekeeper;
 use RuntimeException;
 
 /**
@@ -93,14 +94,21 @@ final class HttpClient implements TestClientInterface
 
         $reqHeaders = [];
         $hasUa = false;
+        $hasGateKey = false;
         foreach ($headers as $k => $v) {
             $reqHeaders[] = "{$k}: {$v}";
             if (strcasecmp($k, 'User-Agent') === 0) {
                 $hasUa = true;
             }
+            if (strcasecmp($k, 'X-Admin-Gate-Key') === 0) {
+                $hasGateKey = true;
+            }
         }
         if (!$hasUa) {
             $reqHeaders[] = 'User-Agent: ScamGak-E2E-Runner/1.0';
+        }
+        if (!$hasGateKey) {
+            $reqHeaders[] = 'X-Admin-Gate-Key: ' . AdminGatekeeper::gateKey();
         }
 
         $cookieHeader = $this->cookieJar->toHeaderString();
@@ -189,14 +197,21 @@ final class HttpClient implements TestClientInterface
 
         $reqHeaders = [];
         $hasUa = false;
+        $hasGateKey = false;
         foreach ($headers as $k => $v) {
             $reqHeaders[] = "{$k}: {$v}";
             if (strcasecmp($k, 'User-Agent') === 0) {
                 $hasUa = true;
             }
+            if (strcasecmp($k, 'X-Admin-Gate-Key') === 0) {
+                $hasGateKey = true;
+            }
         }
         if (!$hasUa) {
             $reqHeaders[] = 'User-Agent: ScamGak-E2E-Runner/1.0';
+        }
+        if (!$hasGateKey) {
+            $reqHeaders[] = 'X-Admin-Gate-Key: ' . AdminGatekeeper::gateKey();
         }
 
         $cookieHeader = $this->cookieJar->toHeaderString();

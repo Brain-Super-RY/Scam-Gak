@@ -10,11 +10,12 @@ Penggunaan:
 import sys
 import os
 
-sys.path.append(r"C:\Users\rizky\.local\bin")
+LOCAL_BIN = os.path.join(os.path.expanduser("~"), ".local", "bin")
+sys.path.append(LOCAL_BIN)
 try:
     from orouter import query_model
 except ImportError:
-    print("[Error] Modul orouter tidak ditemukan di C:\\Users\\rizky\\.local\\bin\\orouter.py", file=sys.stderr)
+    print(f"[Error] Modul orouter tidak ditemukan di {os.path.join(LOCAL_BIN, 'orouter.py')}", file=sys.stderr)
     sys.exit(1)
 
 def ask_crouton(prompt, system_prompt=None, files=None, stream=True):

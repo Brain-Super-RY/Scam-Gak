@@ -6,7 +6,7 @@
 
 ## 1. Komposisi Dataset Uji Eksternal (200 Sampel Riil)
 
-Dataset disimpan di [`tests/dataset.external_wa_2026.csv`](file:///c:/Users/rizky/Documents/Projek%20PBW%20Scam%20Gak/tests/dataset.external_wa_2026.csv) dengan total **200 sampel nyata** yang telah disanitasi dan dianonimkan (PII safe):
+Dataset disimpan di [`tests/dataset.external_wa_2026.csv`](../tests/dataset.external_wa_2026.csv) dengan total **200 sampel nyata** yang telah disanitasi dan dianonimkan (PII safe):
 
 | Kelas | Kelompok Kategori Modus | Jumlah | Karakteristik Utama |
 |---|---|:---:|---|

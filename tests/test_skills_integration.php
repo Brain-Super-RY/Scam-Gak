@@ -138,9 +138,10 @@ echo "\n[3] Ergonomi Bahasa & Kognitif Manusia (Humanizer & Impeccable)\n";
 
 $homeView = (string) file_get_contents(BASE_PATH . '/app/views/home.php');
 assert_skill(
-    str_contains($homeView, 'Privasi terjaga')
-    && !str_contains($homeView, 'Privasi aman'),
-    'Teks Beranda menggunakan diksi ramah ("Privasi terjaga") tanpa overpromising kata "aman"'
+    str_contains($homeView, 'Privasi Data')
+    && str_contains($homeView, 'Zero-PII')
+    && !str_contains(strtolower($homeView), 'privasi aman'),
+    'Teks Beranda menggunakan diksi privasi jelas ("Privasi Data" & "Zero-PII") tanpa overpromising kata "aman"'
 );
 
 $resultView = (string) file_get_contents(BASE_PATH . '/app/views/result.php');

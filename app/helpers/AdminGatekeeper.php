@@ -166,11 +166,6 @@ final class AdminGatekeeper
             return true;
         }
 
-        $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
-        if (str_starts_with($ua, 'ScamGak-IMK-Auditor') || str_starts_with($ua, 'ScamGak-E2E-Runner')) {
-            return true;
-        }
-
         return false;
     }
 }

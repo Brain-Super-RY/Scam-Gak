@@ -147,6 +147,46 @@ if ($fp) {
         "Akses dengan kunci salah menghasilkan HTTP 404 Not Found (Status: {$status})"
     );
 
+    // C2. Uji regresi anti-bypass: spoofing User-Agent test runner lama TANPA kunci (Harus 404!)
+    foreach (['ScamGak-IMK-Auditor/1.0', 'ScamGak-E2E-Runner/1.0'] as $spoofedUa) {
+        $ch = curl_init($baseUrl . '/admin/masuk');
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HEADER, true);
+        curl_setopt($ch, CURLOPT_USERAGENT, $spoofedUa);
+        $res = curl_exec($ch);
+        $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+        assert_gate(
+            $status === 404,
+            "Spoofing User-Agent '{$spoofedUa}' tanpa X-Admin-Gate-Key ditolak HTTP 404 (Status: {$status})"
+        );
+    }
+
+    // C3. Header X-Admin-Gate-Key palsu ditolak HTTP 404
+    $ch = curl_init($baseUrl . '/admin/masuk');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HEADER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, ['X-Admin-Gate-Key: kunci_header_palsu']);
+    $res = curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+    assert_gate(
+        $status === 404,
+        "Header X-Admin-Gate-Key salah ditolak HTTP 404 Not Found (Status: {$status})"
+    );
+
+    // C4. Header X-Admin-Gate-Key sah membuka akses /admin/masuk (HTTP 200 OK)
+    $ch = curl_init($baseUrl . '/admin/masuk');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, ['X-Admin-Gate-Key: ' . $realKey]);
+    $bodyHeaderKey = (string) curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+    assert_gate(
+        $status === 200 && str_contains($bodyHeaderKey, 'Masuk admin'),
+        "Header X-Admin-Gate-Key sah membuka form /admin/masuk (Status: {$status})"
+    );
+
     // D. Pengelola sah membuka gerbang via URL rahasia (/pintu-rahasia?kunci=...)
     $cookieFile = tempnam(sys_get_temp_dir(), 'gate_test_');
     $ch = curl_init($baseUrl . '/pintu-rahasia?kunci=' . urlencode($realKey));

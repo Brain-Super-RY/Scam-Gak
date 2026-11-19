@@ -14,6 +14,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../app/bootstrap.php';
 
 use App\Core\Database;
+use App\Helpers\AdminGatekeeper;
 use App\Models\User;
 
 $baseUrl = 'http://127.0.0.1:8000';
@@ -61,6 +62,7 @@ class PageTester {
 
         $reqHeaders = array_merge([
             'User-Agent: ScamGak-IMK-Auditor/1.0',
+            'X-Admin-Gate-Key: ' . AdminGatekeeper::gateKey(),
             'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
             'Accept-Language: id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7'
         ], $headers);

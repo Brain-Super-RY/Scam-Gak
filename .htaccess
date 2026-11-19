@@ -7,6 +7,6 @@ Options -Indexes
 </FilesMatch>
 
 RewriteEngine On
-RewriteRule ^(app|config|database|docs|storage|tests)(/|$) - [F,L]
+RewriteRule ^(app|config|database|design-system|docs|scripts|storage|supabase|tests)(/|$) - [F,L]
 RewriteRule ^$ public/ [L]
 RewriteRule ^((?!public/).*)$ public/$1 [L]
