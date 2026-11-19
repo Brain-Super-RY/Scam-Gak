@@ -24,7 +24,14 @@ function load_env(string $path): void
 
 function env(string $key, ?string $default = null): ?string
 {
-    return $_ENV[$key] ?? $default;
+    if (array_key_exists($key, $_ENV)) {
+        return (string) $_ENV[$key];
+    }
+    $val = getenv($key);
+    if ($val !== false) {
+        return $val;
+    }
+    return isset($_SERVER[$key]) && is_string($_SERVER[$key]) ? $_SERVER[$key] : $default;
 }
 
 function config(string $file): array

@@ -1,0 +1,34 @@
+# VCS, CI, AI metadata & local environment secrets
+.git
+.gitignore
+.github
+.agents
+.env
+.env.*
+graphify-out
+
+# Non-runtime docs, design artifacts, Edge Functions & helper scripts
+docs
+design-system
+supabase
+scripts
+README.md
+CLAUDE.md
+AGENTS.md
+SECURITY.md
+LICENSE
+
+# Runtime caches, logs & ephemeral session files (recreated fresh inside container)
+storage/sessions/*
+!storage/sessions/.gitkeep
+storage/tmp/*
+storage/cache/*
+!storage/cache/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+storage/*.log
+storage/*.cache.php
+
+# Exclude test suite EXCEPT the NaiveBayes training corpus required at runtime
+tests/*
+!tests/dataset.real_indo_sms_v3.dev.csv

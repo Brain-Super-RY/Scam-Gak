@@ -62,6 +62,9 @@ if (PHP_SAPI !== 'cli') {
         session_save_path($sessionPath);
     }
 
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+
     // Sesi aman (strict mode mencegah session fixation)
     ini_set('session.use_strict_mode', '1');
     session_set_cookie_params([
@@ -69,7 +72,7 @@ if (PHP_SAPI !== 'cli') {
         'path' => '/',
         'httponly' => true,
         'samesite' => 'Lax',
-        'secure' => !empty($_SERVER['HTTPS']),
+        'secure' => $isHttps,
     ]);
     // Inisialisasi sesi dengan toleransi terhadap berkas sesi korup di disk
     if (session_status() === PHP_SESSION_NONE) {
