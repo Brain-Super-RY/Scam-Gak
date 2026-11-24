@@ -18,6 +18,12 @@ $flashes = flash_pull();
     <link rel="stylesheet" href="/assets/css/app.min.css">
     <script src="/assets/js/check-form.js" defer></script>
     <?php $reqUri = $_SERVER['REQUEST_URI'] ?? ''; ?>
+    <?php if (str_starts_with($reqUri, '/hasil')): ?>
+        <link rel="stylesheet" href="/assets/css/result.css?v=<?= filemtime(BASE_PATH . '/public/assets/css/result.css') ?>">
+    <?php endif; ?>
+    <?php if (str_starts_with($reqUri, '/survei')): ?>
+        <link rel="stylesheet" href="/assets/css/survey.css?v=<?= filemtime(BASE_PATH . '/public/assets/css/survey.css') ?>">
+    <?php endif; ?>
     <?php if (str_starts_with($reqUri, '/asisten') || str_starts_with($reqUri, '/panduan')): ?>
         <link rel="stylesheet" href="/assets/css/emergency.css?v=<?= filemtime(BASE_PATH . '/public/assets/css/emergency.css') ?>">
     <?php endif; ?>

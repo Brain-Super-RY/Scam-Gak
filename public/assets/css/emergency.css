@@ -150,3 +150,7 @@
 @media print {
     .rescue-hero, .rescue-call, .rescue-actions { display: none; }
 }
+
+/* Navigasi panduan & riwayat obrolan (dipindah dari components.css untuk menjaga anggaran app.min.css) */
+.guide-nav-pills { margin: var(--space-4) 0 var(--space-5); }
+.chat-history-group { gap: var(--space-3); }
