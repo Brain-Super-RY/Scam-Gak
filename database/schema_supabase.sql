@@ -132,3 +132,13 @@ ALTER TABLE dataset_samples ENABLE ROW LEVEL SECURITY;
 ALTER TABLE sus_responses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE admins ENABLE ROW LEVEL SECURITY;
 ALTER TABLE login_attempts ENABLE ROW LEVEL SECURITY;
+
+
+-- 11. Penyimpanan Sesi PHP Persisten (untuk lingkungan serverless seperti Vercel)
+CREATE TABLE IF NOT EXISTS php_sessions (
+  id VARCHAR(128) PRIMARY KEY,
+  payload TEXT NOT NULL DEFAULT '',
+  expires_at BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_php_sessions_expires_at ON php_sessions(expires_at);
+ALTER TABLE php_sessions ENABLE ROW LEVEL SECURITY;

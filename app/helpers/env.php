@@ -39,3 +39,19 @@ function config(string $file): array
     static $cache = [];
     return $cache[$file] ??= require BASE_PATH . '/config/' . $file . '.php';
 }
+
+/**
+ * Direktori penyimpanan yang dapat ditulisi.
+ * Pada serverless Vercel (/var/task read-only), otomatis diarahkan ke /tmp/scamgak_storage.
+ */
+function storage_dir(string $sub = ''): string
+{
+    $base = (env('VERCEL') !== null)
+        ? rtrim(sys_get_temp_dir(), '/\\') . '/scamgak_storage'
+        : BASE_PATH . '/storage';
+    if (!is_dir($base)) {
+        @mkdir($base, 0775, true);
+    }
+    $sub = ltrim($sub, '/\\');
+    return $sub !== '' ? $base . '/' . $sub : $base;
+}

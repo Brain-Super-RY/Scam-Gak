@@ -52,7 +52,7 @@ $totalSteps = 6;
 
 // 1. PHP Syntax Lint (app, config, database, public, scripts, tests)
 stepBanner(1, $totalSteps, 'PHP Syntax Lint');
-$dirs = ['app', 'config', 'database', 'public', 'scripts', 'tests'];
+$dirs = ['api', 'app', 'config', 'database', 'public', 'scripts', 'tests'];
 $phpFiles = [];
 foreach ($dirs as $dir) {
     $fullDir = $root . DIRECTORY_SEPARATOR . $dir;

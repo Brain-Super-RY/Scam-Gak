@@ -1,0 +1,20 @@
+# Keep Vercel serverless bundle minimal & fast
+.git
+.github
+.agents
+.env
+.env.*
+graphify-out
+docs
+design-system
+supabase
+scripts
+Dockerfile
+.dockerignore
+storage/sessions/*
+!storage/sessions/.gitkeep
+storage/tmp/*
+storage/*.log
+storage/*.cache.php
+tests/*
+!tests/dataset.real_indo_sms_v3.dev.csv

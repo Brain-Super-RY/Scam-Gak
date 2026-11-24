@@ -102,7 +102,7 @@ final class NaiveBayes
             return $instance;
         }
 
-        $cacheFile = BASE_PATH . '/storage/nb.cache.php';
+        $cacheFile = storage_dir('nb.cache.php');
         $devCsv = BASE_PATH . '/tests/dataset.real_indo_sms_v3.dev.csv';
         if (!is_file($devCsv)) {
             $devCsv = BASE_PATH . '/tests/dataset.real_indo_sms_v2.dev.csv';

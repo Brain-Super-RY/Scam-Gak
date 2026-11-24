@@ -10,7 +10,10 @@ namespace App\Helpers;
  */
 final class RateLimiter
 {
-    private const STORAGE_DIR = BASE_PATH . '/storage/tmp';
+    private static function storageDir(): string
+    {
+        return storage_dir('tmp');
+    }
 
     /**
      * Dapatkan IP klien yang valid dengan perlindungan anti-spoofing header.
@@ -61,13 +64,14 @@ final class RateLimiter
      */
     public static function attempt(string $key, int $maxHits = 60, int $decaySeconds = 60): array
     {
-        if (!is_dir(self::STORAGE_DIR)) {
-            @mkdir(self::STORAGE_DIR, 0777, true);
+        $dir = self::storageDir();
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0777, true);
         }
 
         $now = time();
         $hash = hash('xxh128', $key);
-        $file = self::STORAGE_DIR . '/rate_' . $hash . '.json';
+        $file = $dir . '/rate_' . $hash . '.json';
 
         $data = ['reset' => $now + $decaySeconds, 'hits' => 0];
 
@@ -183,7 +187,7 @@ final class RateLimiter
 
     private static function cleanup(int $now): void
     {
-        $files = glob(self::STORAGE_DIR . '/rate_*.json');
+        $files = glob(self::storageDir() . '/rate_*.json');
         if (!$files) return;
         foreach ($files as $f) {
             $raw = @file_get_contents($f);

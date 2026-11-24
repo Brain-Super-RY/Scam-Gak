@@ -22,7 +22,7 @@ final class RedFlag
             return self::$activeCache;
         }
         if (config('app')['db_enabled']) {
-            $cacheFile = BASE_PATH . '/storage/rules.cache.php';
+            $cacheFile = storage_dir('rules.cache.php');
             if (is_file($cacheFile)) {
                 $cached = @include $cacheFile;
                 if (is_array($cached) && $cached) {
@@ -52,7 +52,7 @@ final class RedFlag
     public static function clearCache(): void
     {
         self::$activeCache = null;
-        $cacheFile = BASE_PATH . '/storage/rules.cache.php';
+        $cacheFile = storage_dir('rules.cache.php');
         if (is_file($cacheFile)) {
             @unlink($cacheFile);
         }

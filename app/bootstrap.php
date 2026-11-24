@@ -47,19 +47,24 @@ $debug = filter_var(env('APP_DEBUG', 'false'), FILTER_VALIDATE_BOOLEAN);
 error_reporting(E_ALL);
 ini_set('display_errors', $debug ? '1' : '0');
 ini_set('log_errors', '1');
-ini_set('error_log', BASE_PATH . '/storage/php-error.log');
+ini_set('error_log', storage_dir('php-error.log'));
 
 // Batasi backtracking regex (perlindungan ReDoS untuk aturan yang bisa diubah admin)
 ini_set('pcre.backtrack_limit', '200000');
 
 if (PHP_SAPI !== 'cli') {
-    // Gunakan direktori sesi lokal proyek agar tidak gagal izin pada path default sistem
-    $sessionPath = BASE_PATH . '/storage/sessions';
-    if (!is_dir($sessionPath)) {
-        @mkdir($sessionPath, 0777, true);
-    }
-    if (is_dir($sessionPath)) {
-        session_save_path($sessionPath);
+    $useDbSession = env('VERCEL') !== null || env('SESSION_DRIVER') === 'database';
+    if ($useDbSession && config('app')['db_enabled']) {
+        session_set_save_handler(new \App\Helpers\DbSessionHandler(), true);
+    } else {
+        // Gunakan direktori sesi lokal proyek agar tidak gagal izin pada path default sistem
+        $sessionPath = BASE_PATH . '/storage/sessions';
+        if (!is_dir($sessionPath)) {
+            @mkdir($sessionPath, 0777, true);
+        }
+        if (is_dir($sessionPath)) {
+            session_save_path($sessionPath);
+        }
     }
 
     $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
