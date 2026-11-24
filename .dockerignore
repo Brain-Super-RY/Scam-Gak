@@ -17,6 +17,7 @@ CLAUDE.md
 AGENTS.md
 SECURITY.md
 LICENSE
+render.yaml
 
 # Runtime caches, logs & ephemeral session files (recreated fresh inside container)
 storage/sessions/*
