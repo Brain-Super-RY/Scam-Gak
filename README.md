@@ -1,3 +1,14 @@
+---
+title: Scam Gak?
+emoji: 🛡️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: Deteksi penipuan digital & asisten darurat Indonesia
+---
+
 <div align="center">
 
 # 🛡️ Scam Gak?
