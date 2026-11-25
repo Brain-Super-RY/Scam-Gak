@@ -1,7 +1,7 @@
 /* Components Scam Gak? — Warm Civic Editorial Design System */
 
 /* 1. Global Utility Groupings */
-.btn, .chip, .pagination a, .step-num, .result-icon, .steps--cards li::before, .password-toggle, .badge, .entity-badge, .modus-badge, .brand, .logo, .link-button, .filters a, .victim-callout-icon { display: inline-flex; align-items: center; justify-content: center; }
+.btn, .chip, .pagination a, .step-num, .result-icon, .steps--cards li::before, .password-toggle, .badge, .entity-badge, .brand, .logo, .link-button, .filters a, .victim-callout-icon { display: inline-flex; align-items: center; justify-content: center; }
 
 .check-card, .result, .reasons li, .steps--cards li, .feedback-bar, .narrow, .panel, .table-wrap, .card, .victim-callout, .modal-dialog, .rescue-card { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
 
@@ -53,8 +53,10 @@ textarea:focus { background: var(--color-card); }
 
 /* 6. Quick Steps & Callouts */
 .quick-steps, .apk-steps-grid, .cards { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
-.quick-steps, .apk-steps-grid { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
+.quick-steps { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
+.apk-steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cards { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+@media (max-width: 640px) { .apk-steps-grid { grid-template-columns: minmax(0, 1fr); } }
 .quick-step { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4); font-size: .9rem; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
 .quick-step strong { display: block; margin-bottom: 3px; font-size: .95rem; font-weight: 600; color: var(--color-text); }
 .quick-step span { line-height: 1.5; font-size: .85rem; color: var(--color-text-muted); }
@@ -107,7 +109,7 @@ textarea:focus { background: var(--color-card); }
 .result-kicker { margin-bottom: 4px; font-size: .8125rem; font-weight: 600; color: var(--color-text-muted); }
 .result-icon { width: 48px; height: 48px; border-radius: 10px; color: #fff; flex: none; }
 .result--low .result-icon { background: var(--color-safe-icon); }
-.modus-badge { gap: 6px; margin-bottom: var(--space-3); padding: 6px 12px; border-radius: var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-border); font-size: .875rem; }
+.modus-badge { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 4px 6px; margin-bottom: var(--space-3); padding: 6px 12px; border-radius: var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-border); font-size: .875rem; line-height: 1.45; }
 .risk-meter { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 .risk-meter-head { gap: var(--space-2); font-size: .875rem; margin-bottom: var(--space-2); }
 progress, .risk-progress { width: 100%; height: 8px; accent-color: var(--color-primary); overflow: hidden; }
