@@ -25,6 +25,7 @@
   gap: var(--space-2);
 }
 
+.stack .sus-option,
 .sus-option {
   display: flex;
   flex-direction: column;
@@ -34,6 +35,7 @@
   gap: 4px;
   min-height: var(--tap);
   padding: var(--space-2);
+  margin-bottom: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-bg);
@@ -81,6 +83,7 @@
   .sus-scale {
     grid-template-columns: minmax(0, 1fr);
   }
+  .stack .sus-option,
   .sus-option {
     flex-direction: row;
     justify-content: flex-start;

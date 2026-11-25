@@ -319,7 +319,6 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                                         <?= e($catName) ?>
                                     </span>
                                     <span class="signal-subtext"><?= e($flag['label']) ?></span>
-                                    <span class="signal-severity-badge"><?= $sevLabel ?></span>
                                 </div>
                                 <span class="reason-weight"><?= $sevLabel ?> (+<?= $weight ?>)</span>
                             </div>

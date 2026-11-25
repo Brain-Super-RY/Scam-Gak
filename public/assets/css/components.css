@@ -460,7 +460,7 @@ progress, .risk-progress { width: 100%; height: 8px; accent-color: var(--color-p
 
 
 
-.steps--cards li { counter-increment: s; display: flex; align-items: flex-start; gap: var(--space-3); font-weight: 500; }
+.steps--cards li { counter-increment: s; display: flex; align-items: flex-start; gap: var(--space-3); font-weight: 500; line-height: 1.65; }
 
 
 
@@ -548,7 +548,7 @@ progress, .risk-progress { width: 100%; height: 8px; accent-color: var(--color-p
 
 
 
-.table th, .table td { text-align: left; padding: 8px var(--space-4); border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+.table th, .table td { text-align: left; padding: 8px var(--space-4); border-bottom: 1px solid var(--color-border); vertical-align: middle; line-height: 1.65; }
 
 
 
@@ -564,7 +564,11 @@ progress, .risk-progress { width: 100%; height: 8px; accent-color: var(--color-p
 
 
 
-.table tr:last-child td, .table .num { text-align: right; }
+.table tr:last-child td { border-bottom: 0; }
+
+
+
+.table .num { text-align: right; }
 
 
 
@@ -790,8 +794,14 @@ details.confirm[open] { padding: var(--space-2); border-radius: var(--radius); }
 
 .feature-card h2 { font-size: 1.1rem; margin: 0; }
 .senior-scan-card { border-color: var(--color-primary); margin-bottom: 20px; }
+.senior-scan-card .victim-callout-left { flex: 1 1 320px; }
 .senior-scan-card .victim-callout-icon { background: var(--color-surface); color: var(--color-primary); }
 .senior-scan-card .victim-callout-badge { color: var(--color-primary); background: var(--color-surface); }
+.chip-dot, .pulse-dot-green { width: 8px; height: 8px; display: inline-block; flex: none; }
+.chip-dot--danger { background: var(--color-danger); }
+.chip-dot--warn { background: var(--color-warn); }
+.chip-dot--safe, .pulse-dot-green { background: var(--color-safe); }
+.narrow > p.muted { margin-top: var(--space-4); }
 
 
 

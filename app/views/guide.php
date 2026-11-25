@@ -111,17 +111,23 @@ $guideBanks = [
 
     <!-- Emergency Assistant Interaktif -->
     <div class="victim-callout">
-        <div class="victim-callout-text">
-            <div class="victim-callout-meta">
-                <span class="victim-callout-badge"><?= icon('message', 14) ?> Konsultasi Interaktif Siaga</span>
-                <span class="victim-callout-dot" aria-hidden="true"></span>
-                <span class="victim-callout-sub">Panduan Bertahap Tanpa Menghakimi</span>
+        <div class="victim-callout-inner">
+            <div class="victim-callout-left">
+                <div class="victim-callout-icon" aria-hidden="true">
+                    <?= icon('message', 20) ?>
+                </div>
+                <div class="victim-callout-text">
+                    <div class="victim-callout-meta">
+                        <span class="victim-callout-badge">Konsultasi Interaktif Siaga</span>
+                        <span class="victim-callout-sub">&bull; Panduan Bertahap Tanpa Menghakimi</span>
+                    </div>
+                    <h2>Butuh panduan langkah demi langkah sesuai kasus Anda?</h2>
+                    <p class="victim-callout-desc">Asisten Darurat kami siap membimbing Anda mengamankan akun m-banking, memulihkan HP dari APK, atau menyusun kronologi pelaporan polisi.</p>
+                </div>
             </div>
-            <h2>Butuh panduan langkah demi langkah sesuai kasus Anda?</h2>
-            <p class="muted">Asisten Darurat kami siap membimbing Anda mengamankan akun m-banking, memulihkan HP dari APK, atau menyusun kronologi pelaporan polisi.</p>
-        </div>
-        <div class="actions">
-            <a href="/asisten" class="btn btn--primary"><?= icon('message', 16) ?> Buka Asisten Darurat Interaktif</a>
+            <div class="victim-callout-actions">
+                <a href="/asisten" class="btn btn--primary victim-callout-btn"><?= icon('message', 16) ?> Buka Asisten Darurat Interaktif</a>
+            </div>
         </div>
     </div>
 

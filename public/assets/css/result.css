@@ -14,7 +14,6 @@
   border-radius: var(--radius-lg);
 }
 
-.apk-emergency-head,
 .cluster-bar-labels,
 .result-audit-bar,
 .result-hero-top-row,
@@ -65,6 +64,9 @@
 }
 
 .apk-emergency-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: var(--space-3);
   margin-bottom: var(--space-3);
 }
@@ -132,7 +134,11 @@
 .signal-severity-badge { padding: 2px 6px; background: var(--color-surface); border-radius: 2px; font-size: .75rem; font-weight: 700; }
 .signal-quote, .evidence-quote { padding: 8px 12px; background: var(--color-surface); font-size: .8rem; color: var(--color-text-muted); }
 .signal-quote { border-left: 3px solid var(--color-danger); }
-.evidence-quote { border-left: 3px solid var(--color-brand); }
+.evidence-quote { border-left: 3px solid var(--color-brand); margin: 0; }
+.risk-progress--high { accent-color: var(--color-danger); }
+.risk-progress--medium { accent-color: var(--color-warn); }
+.risk-progress--low { accent-color: var(--color-safe); }
+.entity-url-box .badge { white-space: normal; text-align: left; }
 .sidebar-title-group h2, .sidebar-title-group strong { margin: 0; font-size: .95rem; }
 
 .entity-box { padding: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); gap: 8px; margin-bottom: 10px; }
