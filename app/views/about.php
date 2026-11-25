@@ -2,7 +2,7 @@
 <section aria-labelledby="page-title">
     <p class="result-kicker">Transparansi &amp; Metodologi Riset</p>
     <h1 id="page-title">Tentang Scam Gak?</h1>
-    <p class="lead">Layanan edukasi dan deteksi dini gratis untuk membantu masyarakat mengenali tanda penipuan (*scam* dan *phishing*) di WhatsApp, SMS, dan media sosial. Privasi terjaga tanpa perlu registrasi.</p>
+    <p class="lead">Layanan edukasi dan deteksi dini gratis untuk membantu masyarakat mengenali tanda penipuan (<em>scam</em> dan <em>phishing</em>) di WhatsApp, SMS, dan media sosial. Privasi terjaga tanpa perlu registrasi.</p>
 
     <div class="quick-steps">
         <div class="quick-step">
@@ -16,7 +16,7 @@
             <span class="step-num"><?= icon('zap', 16) ?></span>
             <div>
                 <strong>Cara kerja</strong>
-                <span>Mencocokkan pesan dengan pola penipuan yang umum melalui 18 aturan red flag heuristik dan Naive Bayes secara instan.</span>
+                <span>Mencocokkan pesan dengan pola penipuan yang umum melalui 20 aturan red flag heuristik dan Naive Bayes secara instan.</span>
             </div>
         </div>
         <div class="quick-step">
@@ -51,7 +51,7 @@
                 <span class="step-num">3</span>
                 <div>
                     <strong>Scoring Hibrida</strong>
-                    <span>Pencocokan 18 aturan red flag heuristik regex aman + pemeringkatan probabilitas Naive Bayes.</span>
+                    <span>Pencocokan 20 aturan red flag heuristik regex aman + pemeringkatan probabilitas Naive Bayes.</span>
                 </div>
             </div>
             <div class="quick-step">

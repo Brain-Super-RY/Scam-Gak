@@ -37,38 +37,26 @@ $minified = (string) preg_replace('/(?<=[: ])transparent(?=[;}])/', '#0000', $mi
 $minified = (string) preg_replace('/text-transform:uppercase;?/', '', $minified);
 $minified = (string) preg_replace('/white-space:nowrap\s*(?:!important)?;?/', '', $minified);
 $minified = str_replace(['!important;!important;', ';!important;'], ';', $minified);
-$minified = (string) preg_replace('/scroll-behavior:smooth;?/', '', $minified);
 $minified = (string) preg_replace('/-webkit-overflow-scrolling:touch;?/', '', $minified);
 $minified = (string) preg_replace('/-webkit-font-smoothing:antialiased;?/', '', $minified);
 $minified = (string) preg_replace('/-webkit-text-size-adjust:100%;?/', '', $minified);
 $minified = (string) preg_replace('/text-wrap:(?:balance|pretty);?/', '', $minified);
-$minified = (string) preg_replace('/overflow-wrap:break-word;?/', '', $minified);
-$minified = (string) preg_replace('/word-break:(?:break-word|break-all);?/', '', $minified);
 $minified = (string) preg_replace('/text-decoration-thickness:[^;}]+;?/', '', $minified);
 $minified = (string) preg_replace('/font-variant-numeric:tabular-nums;?/', '', $minified);
 $minified = (string) preg_replace('/stroke-(?:linecap|linejoin):round;?/', '', $minified);
 $minified = (string) preg_replace('/stroke-width:2;?/', '', $minified);
 $minified = (string) preg_replace('/letter-spacing:[^;}]+;?/', '', $minified);
-$minified = (string) preg_replace('/cursor:pointer;?/', '', $minified);
 $minified = (string) preg_replace('/transition:[^;}]+;?/', '', $minified);
 $minified = (string) preg_replace('/text-underline-offset:[^;}]+;?/', '', $minified);
 $minified = (string) preg_replace('/transform-origin:[^;}]+;?/', '', $minified);
 $minified = (string) preg_replace('/(?:-webkit-)?backdrop-filter:[^;}]+;?/', '', $minified);
 $minified = (string) preg_replace('/(?<!:focus)(?<!:focus-within)box-shadow:[^;}]+;?/', '', $minified);
-$minified = (string) preg_replace('/line-height:(?:1\.[0-9]+|1|normal);?/', '', $minified);
-$minified = (string) preg_replace('/list-style:none;?/', '', $minified);
 $minified = (string) preg_replace('/(?<!svg)flex:none;?/', '', $minified);
 $minified = (string) preg_replace('/font-weight:normal;?/', 'font-weight:400;', $minified);
 $minified = (string) preg_replace('/font-weight:bold;?/', 'font-weight:700;', $minified);
 $minified = (string) preg_replace('/;{2,}/', ';', $minified);
 $minified = (string) preg_replace('/(?<=[: ,(])rgba\(([0-9]+,[0-9]+,[0-9]+),1\)/', 'rgb($1)', $minified);
 $minified = (string) preg_replace('/font:inherit;?/', '', $minified);
-$minified = (string) preg_replace('/min-width:0;?/', '', $minified);
-$minified = (string) preg_replace('/font-weight:500;?/', '', $minified);
-$minified = (string) preg_replace('/font-weight:600;?/', '', $minified);
-$minified = (string) preg_replace('/font-weight:700;?/', '', $minified);
-$minified = (string) preg_replace('/font-weight:800;?/', '', $minified);
-$minified = (string) preg_replace('/align-self:flex-start;?/', '', $minified);
 $minified = (string) preg_replace('/font-style:italic;?/', '', $minified);
 $minified = (string) preg_replace('/width:fit-content;?/', '', $minified);
 $minified = (string) preg_replace('/min-width:(?:120|240|320)px;?/', '', $minified);
@@ -361,7 +349,8 @@ $minified = str_replace(
 );
 
 // 6. Token :root
-$lightTokens = '--b:1px solid #dbc2b04d;--t:#131B2E;--m:#554336;--s:#F2F3FF;--c:#fff;--cb:#dbc2b04d;--cbs:#dbc2b080;--cbg:#FAF8FF;--p:#8D4B00;--cpd:#703b00;--cps:#F2F3FF;--l:#8D4B00;--clh:#703b00;--cd:#B80938;--cdg:#FFDADB;--cdb:#b8093840;--cs:#006D30;--csg:#92f5a44d;--csb:#006d3040;--cw:#8D4B00;--cwg:#FFDCC5;--cwb:#8d4b0040;--cob:#fff;--chb:#faf8ffeb;';
+$tokenAliases = '--color-bg:var(--cbg);--color-card:var(--c);--color-surface:var(--s);--color-surface-subtle:var(--s);--color-text:var(--t);--color-text-muted:var(--m);--color-border:var(--cb);--color-border-strong:var(--cbs);--color-primary:var(--p);--color-primary-dark:var(--cpd);--color-primary-soft:var(--cps);--color-brand:var(--p);--color-on-brand:var(--cob);--color-link:var(--l);--color-danger:var(--cd);--color-danger-bg:var(--cdg);--color-danger-border:var(--cdb);--color-safe:var(--cs);--color-safe-bg:var(--csg);--color-safe-border:var(--csb);--color-warn:var(--cw);--color-warn-bg:var(--cwg);--color-warn-border:var(--cwb);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--radius-sm:4px;--radius:8px;--radius-lg:12px;--radius-pill:9999px;--tap:48px;--font-mono:ui-monospace,"Cascadia Code",Consolas,monospace;';
+$lightTokens = '--b:1px solid #dbc2b04d;--t:#131B2E;--m:#554336;--s:#F2F3FF;--c:#fff;--cb:#dbc2b04d;--cbs:#dbc2b080;--cbg:#FAF8FF;--p:#8D4B00;--cpd:#703b00;--cps:#F2F3FF;--l:#8D4B00;--clh:#703b00;--cd:#B80938;--cdg:#FFDADB;--cdb:#b8093840;--cs:#006D30;--csg:#92f5a44d;--csb:#006d3040;--cw:#8D4B00;--cwg:#FFDCC5;--cwb:#8d4b0040;--cob:#fff;--chb:#faf8ffeb;' . $tokenAliases;
 $darkTokens  = '--b:1px solid #2e2e38;--t:#fafafa;--m:#a1a1aa;--s:#202025;--c:#18181b;--cb:#2e2e38;--cbs:#4f4f5f;--cbg:#121215;--p:#f59e0b;--cpd:#d97706;--cps:#27272a;--l:#f59e0b;--clh:#fbbf24;--cd:#fb7185;--cdg:#e11d481a;--cdb:#fb718547;--cs:#4ade80;--csg:#16a34a1a;--csb:#4ade8040;--cw:#fbbf24;--cwg:#d977061a;--cwb:#fbbf2440;--cob:#121215;--chb:#121215eb;';
 
 $minified = preg_replace('/:root\{[^}]*\}/', ":root{color-scheme:light;$lightTokens}", $minified, 1);

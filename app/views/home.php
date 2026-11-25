@@ -1,4 +1,4 @@
-<?php /** @var int $maxInput @var bool $dbEnabled @var string $oldMessage */ ?>
+<?php /** @var int $maxInput @var bool $dbEnabled @var string $oldMessage @var array $stats */ ?>
 <section class="hero" aria-labelledby="page-title">
     <!-- Section - Victim Fast-Track Callout Banner (Top Placement from Figma Frame 1) -->
     <aside class="victim-callout" aria-labelledby="callout-title">
@@ -59,7 +59,7 @@
             </div>
 
             <div class="check-card">
-                <form class="check-form" method="post" action="/periksa" data-check-form id="scanner-form">
+                <form class="check-form" method="post" action="/periksa" enctype="multipart/form-data" data-check-form id="scanner-form">
                     <?= csrf_field() ?>
                     <div class="field-header">
                         <label for="message" class="field-label"><?= icon('message', 16) ?> Input Pesan atau Tautan</label>
@@ -101,7 +101,7 @@
                         <button type="button" class="btn btn--secondary btn--ocr" id="upload-img-btn">
                             <?= icon('camera', 16) ?> Pindai Gambar (OCR)
                         </button>
-                        <input type="file" id="screenshot-input" accept="image/png,image/jpeg,image/webp" class="visually-hidden" aria-label="Pilih berkas gambar atau screenshot pesan">
+                        <input type="file" id="screenshot-input" name="screenshot" accept="image/png,image/jpeg,image/webp" class="visually-hidden" aria-label="Pilih berkas gambar atau screenshot pesan">
                         <button type="submit" class="btn btn--primary btn--hero-inspect" data-submit>
                             <span>Periksa Sekarang</span> <?= icon('check', 16) ?>
                         </button>
@@ -160,7 +160,7 @@
             <!-- Card 1: Pola Penipuan 2025 -->
             <div class="card bento-card">
                 <div class="bento-card-head">
-                    <h2 class="bento-card-title"><?= icon('alert-triangle', 16) ?> POLA PENIPUAN 2025</h2>
+                    <h2 class="bento-card-title"><?= icon('alert-triangle', 16) ?> POLA PENIPUAN 2025&ndash;2026</h2>
                     <span class="badge badge--high">PERLU DIWASPADAI</span>
                 </div>
                 <p class="bento-card-stat-lead">83% modus rekayasa sosial menggunakan desakan waktu terkait keuangan.</p>
@@ -216,28 +216,32 @@
                     </div>
                 </div>
             </div>
-            <!-- Card 2: Statistik Verifikasi & Recent Feeds -->
+            <!-- Card 2: Statistik Verifikasi & Contoh Pola -->
             <div class="card bento-card">
                 <div class="bento-card-head">
                     <h2 class="bento-card-title"><span class="pulse-dot-green" aria-hidden="true"></span> STATISTIK VERIFIKASI</h2>
                     <span class="badge badge--low">Aktif 24/7</span>
                 </div>
+                <?php
+                    $totalAnalyzed = (int) (($stats['checks_total'] ?? 0) + ($stats['dataset_total'] ?? 1343));
+                    $rulesActive = (int) ($stats['rules_active'] ?? 20);
+                ?>
                 <div class="bento-big-stat">
-                    <strong class="bento-stat-num">148.291</strong>
-                    <span class="muted bento-stat-sub">Verifikasi Minggu Ini</span>
+                    <strong class="bento-stat-num"><?= $dbEnabled ? e(number_format($totalAnalyzed, 0, ',', '.')) : e((string) $rulesActive . '+') ?></strong>
+                    <span class="muted bento-stat-sub"><?= $dbEnabled ? 'Total Pesan Teranalisis &amp; Korpus Uji' : 'Aturan Inti &amp; AI Hibrida Aktif' ?></span>
                 </div>
-                <div class="bento-feed-list">
+                <div class="bento-feed-list" aria-label="Contoh pola yang sering diperiksa">
                     <div class="bento-feed-item">
-                        <span class="bento-feed-text">0857-****-9102 (Undian WA)</span>
-                        <span class="bento-feed-badge bento-feed-badge--danger">Scam 99%</span>
+                        <span class="bento-feed-text">Contoh: Undian WA / Minta OTP</span>
+                        <span class="bento-feed-badge bento-feed-badge--danger">Indikasi Tinggi</span>
                     </div>
                     <div class="bento-feed-item">
-                        <span class="bento-feed-text">s.id/bantuan-sosial-bansos</span>
-                        <span class="bento-feed-badge bento-feed-badge--danger">Phishing 98%</span>
+                        <span class="bento-feed-text">Contoh: s.id/bantuan-sosial-bansos</span>
+                        <span class="bento-feed-badge bento-feed-badge--danger">Phishing</span>
                     </div>
                     <div class="bento-feed-item">
-                        <span class="bento-feed-text">BCA Info Notifikasi Sah</span>
-                        <span class="bento-feed-badge bento-feed-badge--safe">Resmi 100%</span>
+                        <span class="bento-feed-text">Contoh: Peringatan Resmi Jaga OTP</span>
+                        <span class="bento-feed-badge bento-feed-badge--safe">Belum ditemukan tanda scam</span>
                     </div>
                 </div>
                 <div class="bento-contact-box">

@@ -103,10 +103,6 @@
   color: var(--color-primary);
   border-color: transparent;
 }
-  font-weight: 500;
-  position: relative;
-  transition: background-color .15s ease, color .15s ease, transform .15s ease;
-}
 .admin-side nav a:hover {
   background: var(--color-surface);
   color: var(--color-text);

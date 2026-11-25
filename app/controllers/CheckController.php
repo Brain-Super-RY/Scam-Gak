@@ -40,8 +40,27 @@ final class CheckController
             View::redirect('/');
         }
 
+        if ($text === '' && !empty($_FILES['screenshot']['tmp_name']) && (int) ($_FILES['screenshot']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            $tmpName = (string) $_FILES['screenshot']['tmp_name'];
+            $finfo = new \finfo(FILEINFO_MIME_TYPE);
+            $mime = $finfo->file($tmpName);
+            $allowedMimes = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp'];
+            if (!in_array($mime, $allowedMimes, true)) {
+                flash_set('error', 'Format gambar tidak didukung. Harap unggah gambar PNG, JPG, atau WebP.');
+                View::redirect('/');
+            }
+
+            $extracted = OcrReader::extractText($tmpName);
+            $extractedText = clean_text($extracted, $cfg['max_input']);
+            if ($extractedText === '') {
+                flash_set('error', 'Teks pada gambar tidak terbaca otomatis. Pastikan tangkapan layar cukup jelas atau tempel teks pesan secara manual.');
+                View::redirect('/');
+            }
+            $text = $extractedText;
+        }
+
         if ($text === '') {
-            flash_set('error', 'Silakan tempel pesan yang ingin diperiksa.');
+            flash_set('error', 'Silakan tempel pesan atau unggah foto/screenshot yang ingin diperiksa.');
             View::redirect('/');
         }
 
@@ -143,6 +162,7 @@ final class CheckController
     {
         $result = $_SESSION['result'] ?? null;
         if (!is_array($result)) {
+            flash_set('info', 'Belum ada hasil pemeriksaan di sesi ini. Tempel pesan atau unggah tangkapan layar untuk memulai analisis.');
             View::redirect('/');
         }
 

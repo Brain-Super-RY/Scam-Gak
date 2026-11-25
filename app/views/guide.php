@@ -87,11 +87,11 @@ $guideBanks = [
                     <span class="rescue-file-icon" aria-hidden="true"><?= icon('file', 18) ?></span>
                     <div class="rescue-file-meta">
                         <strong>Dokumen PDF &middot; A4</strong>
-                        <span class="rescue-file-status"><span class="rescue-dot" aria-hidden="true"></span> Siap Cetak &middot; 284 KB</span>
+                        <span class="rescue-file-status"><span class="rescue-dot" aria-hidden="true"></span> Siap Unduh &amp; Cetak</span>
                     </div>
                 </div>
                 <div class="rescue-actions">
-                    <a href="#kanal-pelaporan" class="rescue-btn rescue-btn--primary"><?= icon('download', 16) ?> Unduh Format Laporan (PDF)</a>
+                    <a href="/panduan/formulir-bap.pdf" class="rescue-btn rescue-btn--primary"><?= icon('download', 16) ?> Unduh Format Laporan (PDF)</a>
                     <button type="button" class="rescue-btn" data-print><?= icon('file', 16) ?> Cetak Formulir</button>
                 </div>
             </section>
@@ -165,7 +165,7 @@ $guideBanks = [
     </div>
 
     <!-- Lembar Berita Acara Cetak Cepat A4 (Hanya muncul saat cetak) -->
-    <div class="visually-hidden print:block" id="print-sheet">
+    <div class="print-only-sheet" id="print-sheet">
         <h2>LEMBAR BERITA ACARA DARURAT PENIPUAN SIBER</h2>
         <p>Dokumen Lampiran Pelaporan Resmi Korban ke Sentra Pelayanan Kepolisian Terpadu (SPKT) / CS Bank</p>
         <hr>
@@ -179,7 +179,7 @@ $guideBanks = [
         <p>Bank &amp; Rekening Tujuan: ________________________________________</p>
         <p>Nama Pemilik Rekening Pelaku: ___________________________________</p>
         <p>Nominal Kerugian: Rp ___________________________________________</p>
-        <p>Waktu Kejadian: _____ / _____ / 2025  Pukul: ____:____ WIB</p>
+        <p>Waktu Kejadian: _____ / _____ / 2026  Pukul: ____:____ WIB</p>
         <hr>
         <p><strong>CHECKLIST BUKTI YANG WAJIB DILAMPIRKAN:</strong></p>
         <p>[ ] Tangkapan layar mutasi rekening koran asli yang memuat kode transaksi.</p>

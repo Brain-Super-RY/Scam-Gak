@@ -205,6 +205,22 @@ final class FileValidator
 
     private static function reject(string $reason): never
     {
+        $isJson = strtolower((string) ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '')) === 'xmlhttprequest'
+            || str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json')
+            || str_starts_with((string) ($_SERVER['REQUEST_URI'] ?? ''), '/api/');
+
+        if ($isJson) {
+            if (!headers_sent()) {
+                http_response_code(400);
+                header('Content-Type: application/json; charset=UTF-8');
+            }
+            echo json_encode([
+                'success' => false,
+                'error'   => $reason,
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
         if (!headers_sent()) {
             http_response_code(400);
             header('Content-Type: text/html; charset=UTF-8');

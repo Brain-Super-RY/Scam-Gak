@@ -9,6 +9,67 @@ use App\Core\Database;
 /** Ringkasan untuk dasbor admin. */
 final class Stats
 {
+    /**
+     * Ringkasan metrik publik yang ringan untuk kartu telemetri beranda.
+     *
+     * @return array{checks_total:int, dataset_total:int, rules_active:int, sus_count:int}
+     */
+    public static function publicSummary(): array
+    {
+        $fallback = [
+            'checks_total'  => 0,
+            'dataset_total' => 1343,
+            'rules_active'  => 20,
+            'sus_count'     => 0,
+        ];
+
+        if (!config('app')['db_enabled']) {
+            return $fallback;
+        }
+
+        $cacheFile = function_exists('storage_dir') ? storage_dir('public_stats.json') : null;
+        if ($cacheFile !== null && is_file($cacheFile)) {
+            $mtime = @filemtime($cacheFile);
+            if ($mtime !== false && (time() - $mtime) < 300) {
+                $cached = json_decode((string) @file_get_contents($cacheFile), true);
+                if (is_array($cached) && isset($cached['dataset_total'], $cached['rules_active'])) {
+                    return [
+                        'checks_total'  => (int) ($cached['checks_total'] ?? 0),
+                        'dataset_total' => (int) ($cached['dataset_total'] ?? $fallback['dataset_total']),
+                        'rules_active'  => (int) ($cached['rules_active'] ?? $fallback['rules_active']),
+                        'sus_count'     => (int) ($cached['sus_count'] ?? 0),
+                    ];
+                }
+            }
+        }
+
+        try {
+            $pdo = Database::connection();
+            $row = $pdo->query(
+                'SELECT
+                    (SELECT COUNT(*) FROM checks) AS checks_total,
+                    (SELECT COUNT(*) FROM dataset_samples) AS dataset_total,
+                    (SELECT COUNT(*) FROM red_flags WHERE is_active = 1) AS rules_active,
+                    (SELECT COUNT(*) FROM sus_responses) AS sus_count'
+            )->fetch() ?: [];
+
+            $result = [
+                'checks_total'  => (int) ($row['checks_total'] ?? 0),
+                'dataset_total' => ($d = (int) ($row['dataset_total'] ?? 0)) > 0 ? $d : $fallback['dataset_total'],
+                'rules_active'  => ($r = (int) ($row['rules_active'] ?? 0)) > 0 ? $r : $fallback['rules_active'],
+                'sus_count'     => (int) ($row['sus_count'] ?? 0),
+            ];
+
+            if ($cacheFile !== null) {
+                @file_put_contents($cacheFile, json_encode($result));
+            }
+
+            return $result;
+        } catch (\Throwable) {
+            return $fallback;
+        }
+    }
+
     /** @return array<string, mixed> */
     public static function overview(): array
     {

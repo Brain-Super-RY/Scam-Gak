@@ -54,7 +54,11 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                             <span class="badge badge--<?= e($levelKey) ?>">
                                 <?= icon($level['icon'], 14) ?> <?= strtoupper(e($level['label'])) ?>
                             </span>
-                            <span class="result-meta-pill">Tingkat keyakinan <?= $score >= 60 ? '98.2%' : ($score >= 30 ? '84.5%' : '95.0%') ?></span>
+                            <?php if (isset($result['nb_prob']) && $result['nb_prob'] !== null): ?>
+                                <span class="result-meta-pill">Probabilitas ML: <?= e(number_format((float) $result['nb_prob'], 1, ',', '.')) ?>%</span>
+                            <?php else: ?>
+                                <span class="result-meta-pill">Analisis Hibrida • 20 Aturan</span>
+                            <?php endif; ?>
                         </div>
                         <p class="result-kicker">Hasil Pemeriksaan</p>
                         <h1 id="result-title" tabindex="-1"><?= e($level['label']) ?></h1>
@@ -114,7 +118,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
         </section>
 
         <!-- Section - Peringatan Darurat Tahan Transfer (Khusus Orang Tua / Orang Awam - Option C) -->
-        <?php if ($score >= 60 || !empty($entities['rekening']) || (!empty($result['modus_category']) && in_array($result['modus_category'], ['transfer', 'penyamaran', 'tautan'], true))): ?>
+        <?php if ($score >= 60 || !empty($entities['accounts']) || (!empty($result['modus_category']) && in_array($result['modus_category'], ['transfer', 'penyamaran', 'tautan'], true))): ?>
             <section class="apk-emergency-card senior-emergency-banner" role="alert" aria-labelledby="senior-alert-title">
                 <div class="apk-emergency-head">
                     <span class="entity-badge entity-badge--danger"><?= icon('shield', 20) ?></span>
@@ -144,8 +148,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                     <a href="/asisten?node=trf_emergency" class="btn btn--danger">
                         <?= icon('message', 16) ?> Buka Pusat Bantuan Darurat
                     </a>
-                    <?php if (!empty($entities['rekening'])): ?>
-                        <?php $firstRek = reset($entities['rekening']); ?>
+                    <?php if (!empty($entities['accounts'])): ?>
                         <a href="https://cekrekening.id" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" data-external-link>
                             <?= icon('shield', 16) ?> Cek Rekening di CekRekening.id
                         </a>
@@ -376,7 +379,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                     <div class="entity-box entity-rekening-box">
                         <div class="sidebar-card-header">
                             <span class="entity-mono-label">NOMOR REKENING</span>
-                            <span class="badge badge--high">14 Laporan</span>
+                            <span class="badge badge--warning">Perlu Verifikasi</span>
                         </div>
                         <div class="entity-rekening-num-row">
                             <strong class="entity-acc-num"><?= e($acc['number']) ?></strong>
@@ -444,7 +447,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                     <div class="entity-box entity-url-box <?= $isDanger ? 'entity-url-box--danger' : '' ?>">
                         <div class="sidebar-card-header">
                             <span class="entity-mono-label">TAUTAN WEB</span>
-                            <span class="badge badge--<?= $isDanger ? 'high' : ($isOfficial ? 'low' : 'warn') ?>"><?= e($u['label']) ?></span>
+                            <span class="badge badge--<?= $isDanger ? 'high' : ($isOfficial ? 'low' : 'warning') ?>"><?= e($u['label']) ?></span>
                         </div>
                         <code class="entity-code"><?= e($u['url']) ?></code>
                         <?php if ($scan !== null): ?>

@@ -338,11 +338,11 @@ $rescueContacts = [
             <span class="rescue-file-icon" aria-hidden="true"><?= icon('file', 18) ?></span>
             <div class="rescue-file-meta">
                 <strong>Dokumen PDF &middot; A4</strong>
-                <span class="rescue-file-status"><span class="rescue-dot" aria-hidden="true"></span> Siap Cetak &middot; 284 KB</span>
+                <span class="rescue-file-status"><span class="rescue-dot" aria-hidden="true"></span> Siap Unduh &amp; Cetak</span>
             </div>
         </div>
         <div class="rescue-actions">
-            <a href="/panduan#kanal-pelaporan" class="rescue-btn rescue-btn--primary"><?= icon('download', 16) ?> Unduh Format Laporan (PDF)</a>
+            <a href="/panduan/formulir-bap.pdf" class="rescue-btn rescue-btn--primary"><?= icon('download', 16) ?> Unduh Format Laporan (PDF)</a>
             <button type="button" class="rescue-btn" data-print><?= icon('file', 16) ?> Cetak Formulir</button>
         </div>
     </section>

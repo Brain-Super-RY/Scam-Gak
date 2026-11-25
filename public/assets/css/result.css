@@ -92,7 +92,14 @@
 .audit-status-badge { background: var(--color-danger-bg); color: var(--color-danger); padding: 2px 8px; font-size: .7rem; }
 
 .result-stream-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.15fr); gap: var(--space-5); align-items: start; margin-bottom: var(--space-5); }
-@media (max-width: 768px) { .result-stream-grid { grid-template-columns: 1fr; } }
+.result-main-col, .result-side-col, .result-hero-content, .entity-box, .reason-card { min-width: 0; max-width: 100%; }
+@media (max-width: 768px) { .result-stream-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 540px) {
+  .result-hero-card { padding: 16px; }
+  .result-score-widget { width: 100%; }
+  .result-hero-cta > * { width: 100%; }
+  .rescue-action-cards { grid-template-columns: minmax(0, 1fr); }
+}
 
 .result-main-col, .result-side-col, .result-hero-body { gap: var(--space-4); }
 .result-hero-card { position: relative; overflow: hidden; padding: var(--space-4) var(--space-5); }

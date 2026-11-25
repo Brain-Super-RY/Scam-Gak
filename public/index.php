@@ -66,6 +66,7 @@ $router->post('/api/ocr', [CheckController::class, 'ocr']);
 $router->get('/hasil', [CheckController::class, 'show']);
 $router->post('/umpan-balik', [CheckController::class, 'feedback']);
 $router->get('/panduan', [PageController::class, 'guide']);
+$router->get('/panduan/formulir-bap.pdf', [PageController::class, 'downloadBapPdf']);
 $router->get('/asisten', [AssistantController::class, 'index']);
 $router->post('/asisten', [AssistantController::class, 'submit']);
 $router->get('/tentang', [PageController::class, 'about']);

@@ -76,3 +76,16 @@
   font-size: .78rem;
   line-height: 1.25;
 }
+
+@media (max-width: 540px) {
+  .sus-scale {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sus-option {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+}

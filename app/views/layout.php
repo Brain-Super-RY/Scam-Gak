@@ -96,7 +96,7 @@ $flashes = flash_pull();
                 </div>
             </div>
             <div class="footer-bottom">
-                <p class="footer-copy">&copy; 2025 <?= e($appName) ?> &mdash; Inisiatif Keselamatan Digital Publik Indonesia.</p>
+                <p class="footer-copy">&copy; 2025&ndash;2026 <?= e($appName) ?> &mdash; Inisiatif Keselamatan Digital Publik Indonesia.</p>
                 <div class="footer-status">
                     <span class="footer-status-dot" aria-hidden="true"></span>
                     <span>Sistem Pemantau Aktif</span>

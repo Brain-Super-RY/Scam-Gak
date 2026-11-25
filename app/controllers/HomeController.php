@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\View;
+use App\Models\Stats;
 
 final class HomeController
 {
@@ -20,6 +21,7 @@ final class HomeController
             'maxInput'   => config('app')['max_input'],
             'dbEnabled'  => config('app')['db_enabled'],
             'oldMessage' => $oldMessage,
+            'stats'      => Stats::publicSummary(),
         ]);
     }
 }

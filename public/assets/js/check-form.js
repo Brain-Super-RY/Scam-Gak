@@ -110,6 +110,19 @@
     const cancelScreenshotBtn = document.getElementById('cancel-screenshot-btn');
 
     const MAX_UPLOAD_BYTES = 25 * 1024 * 1024; // Batas maksimal 25 MB
+    let isOcrProcessing = false;
+    let hasAttachedImage = false;
+
+    const readPreviewDataUrl = (file) => new Promise((resolve) => {
+      try {
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      } catch (e) {
+        resolve('');
+      }
+    });
 
     const handleImageFile = async (file) => {
       if (!file || !file.type.startsWith('image/')) return;
@@ -120,71 +133,109 @@
         return;
       }
 
+      hasAttachedImage = true;
+      isOcrProcessing = true;
+      textarea.required = false;
+      if (submit) submit.disabled = true;
+
       if (screenshotPreview && screenshotThumb && screenshotFilename && screenshotStatus) {
-        const thumbUrl = URL.createObjectURL(file);
-        screenshotThumb.src = thumbUrl;
-        screenshotFilename.textContent = file.name || 'tangkapan-layar.png';
-        screenshotPreview.hidden = false;
-
-        // Coba ekstraksi OCR native browser (Android Chrome, Edge, Safari, Chromium TextDetector)
-        let extracted = '';
-        if ('TextDetector' in window) {
+        let previewUrl = await readPreviewDataUrl(file);
+        if (!previewUrl) {
           try {
-            screenshotStatus.textContent = 'Membaca teks dari gambar…';
-            const detector = new window.TextDetector();
-            const img = new Image();
-            img.src = thumbUrl;
-            await img.decode();
-            const detected = await detector.detect(img);
-            if (detected && detected.length > 0) {
-              extracted = detected.map(d => d.rawValue).join(' ').trim();
-            }
-          } catch (e) { /* abaikan jika TextDetector gagal */ }
-        }
-
-        // Jika TextDetector tidak didukung peramban atau belum menghasilkan teks, kirim ke endpoint OCR server
-        if (!extracted) {
-          try {
-            screenshotStatus.textContent = 'Sedang mengekstrak teks dari gambar…';
-            const fd = new FormData();
-            fd.append('image', file);
-            const csrfInput = form?.querySelector('input[name="_csrf"]');
-            if (csrfInput?.value) {
-              fd.append('_csrf', csrfInput.value);
-            }
-            const res = await fetch('/api/ocr', {
-              method: 'POST',
-              body: fd,
-              headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-              },
-            });
-            if (res.ok) {
-              const data = await res.json();
-              if (data && data.success && data.text) {
-                extracted = data.text.trim();
-              } else if (data && data.message) {
-                screenshotStatus.textContent = data.message;
-                showToast('Gambar dimuat, teks belum terbaca jelas');
-                return;
-              }
-            }
-          } catch (err) {
-            console.warn('OCR request error:', err);
+            previewUrl = URL.createObjectURL(file);
+          } catch (e) {
+            previewUrl = '';
           }
         }
+        if (previewUrl) screenshotThumb.src = previewUrl;
+        screenshotFilename.textContent = file.name || 'tangkapan-layar.png';
+        screenshotPreview.hidden = false;
+        if (consoleInputStatus) consoleInputStatus.textContent = 'MEMINDAI GAMBAR…';
+        screenshotStatus.textContent = 'Sedang memindai teks dari gambar…';
 
-        if (extracted) {
-          textarea.value = extracted.slice(0, Number(counter?.dataset.max || 2000));
-          updateCounter();
-          screenshotStatus.textContent = 'Teks berhasil diekstrak otomatis dari gambar.';
-          showToast('Teks berhasil diekstrak dari screenshot');
-          textarea.focus();
-          return;
+        try {
+          form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (e) { /* abaikan */ }
+
+        try {
+          // Coba ekstraksi OCR native browser (Android Chrome, Edge, Chromium TextDetector)
+          let extracted = '';
+          let serverMessage = '';
+
+          if ('TextDetector' in window && previewUrl) {
+            try {
+              screenshotStatus.textContent = 'Membaca teks dari gambar…';
+              const detector = new window.TextDetector();
+              const img = new Image();
+              img.src = previewUrl;
+              await img.decode();
+              const detected = await detector.detect(img);
+              if (detected && detected.length > 0) {
+                extracted = detected.map(d => d.rawValue).join(' ').trim();
+              }
+            } catch (e) { /* abaikan jika TextDetector gagal */ }
+          }
+
+          // Jika TextDetector tidak didukung peramban atau belum menghasilkan teks, kirim ke endpoint OCR server
+          if (!extracted) {
+            try {
+              screenshotStatus.textContent = 'Sedang memindai teks dari gambar…';
+              const fd = new FormData();
+              fd.append('image', file);
+              const csrfInput = form?.querySelector('input[name="_csrf"]');
+              if (csrfInput?.value) {
+                fd.append('_csrf', csrfInput.value);
+              }
+              const res = await fetch('/api/ocr', {
+                method: 'POST',
+                body: fd,
+                headers: {
+                  'Accept': 'application/json',
+                  'X-Requested-With': 'XMLHttpRequest',
+                },
+              });
+              let data = null;
+              try {
+                data = await res.json();
+              } catch (_) {
+                data = null;
+              }
+              if (res.ok && data && data.success && data.text) {
+                extracted = String(data.text).trim();
+              } else if (data && (data.error || data.message)) {
+                serverMessage = String(data.error || data.message);
+              } else if (!res.ok) {
+                serverMessage = `Gagal memproses gambar (HTTP ${res.status}).`;
+              }
+            } catch (err) {
+              console.warn('OCR request error:', err);
+              serverMessage = 'Koneksi OCR bermasalah. Anda dapat langsung klik Periksa Sekarang untuk mencoba ulang di server.';
+            }
+          }
+
+          if (extracted) {
+            textarea.value = extracted.slice(0, Number(counter?.dataset.max || 2000));
+            updateCounter();
+            if (consoleInputStatus) consoleInputStatus.textContent = 'TEKS GAMBAR SIAP';
+            screenshotStatus.textContent = 'Teks berhasil diekstrak dari gambar — siap diperiksa.';
+            showToast('Teks berhasil diekstrak dari gambar');
+            if (submit) submit.focus();
+            else textarea.focus();
+            return;
+          }
+
+          screenshotStatus.textContent = serverMessage || 'Teks belum terbaca otomatis. Anda dapat langsung klik Periksa Sekarang untuk mencoba ulang di server, atau ketik/tempel pesan secara manual.';
+          if (consoleInputStatus && textarea.value.trim() === '') {
+            consoleInputStatus.textContent = 'GAMBAR SIAP DIPERIKSA';
+          }
+          showToast('Gambar dimuat, teks belum terbaca otomatis');
+        } finally {
+          isOcrProcessing = false;
+          if (submit) submit.disabled = false;
         }
-
-        screenshotStatus.textContent = 'Gambar dipilih. Tip: Pastikan tangkapan layar memuat teks yang jelas.';
-        showToast('Screenshot siap diperiksa');
+      } else {
+        isOcrProcessing = false;
+        if (submit) submit.disabled = false;
       }
     };
 
@@ -207,8 +258,11 @@
 
     if (cancelScreenshotBtn) {
       cancelScreenshotBtn.addEventListener('click', () => {
+        hasAttachedImage = false;
+        textarea.required = true;
         if (screenshotPreview) screenshotPreview.hidden = true;
         if (screenshotInput) screenshotInput.value = '';
+        updateCounter();
         showToast('Pratinjau screenshot dihapus');
       });
     }
@@ -229,7 +283,20 @@
     });
 
     // Cegah kirim ganda dan beri tanda sedang memeriksa
-    form.addEventListener('submit', () => {
+    form.addEventListener('submit', (e) => {
+      if (isOcrProcessing) {
+        e.preventDefault();
+        showToast('Mohon tunggu, gambar sedang dipindai…');
+        return;
+      }
+      const hasImageFile = hasAttachedImage || Boolean(screenshotInput?.files && screenshotInput.files.length > 0);
+      if (!textarea.value.trim() && !hasImageFile) {
+        e.preventDefault();
+        textarea.required = true;
+        textarea.focus();
+        showToast('Silakan tempel pesan atau unggah foto/screenshot terlebih dahulu.');
+        return;
+      }
       if (submit) {
         submit.disabled = true;
         submit.textContent = 'Memeriksa…';

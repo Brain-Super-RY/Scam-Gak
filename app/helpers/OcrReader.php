@@ -38,7 +38,91 @@ final class OcrReader
             $text = self::extractViaTesseract($filePath);
         }
 
+        // 3. Fallback Cloud OCR (untuk lingkungan serverless Linux seperti Vercel yang tidak memiliki Tesseract/WinRT)
+        if (trim($text) === '' && self::canUseCloudOcr($filePath)) {
+            $text = self::extractViaCloudOcr($filePath);
+        }
+
         return self::normalizeText($text);
+    }
+
+    /**
+     * Periksa apakah fallback OCR berbasis API publik diizinkan & layak dipanggil.
+     */
+    private static function canUseCloudOcr(string $filePath): bool
+    {
+        if (!extension_loaded('curl')) {
+            return false;
+        }
+        if (!filter_var(env('OCR_CLOUD_FALLBACK', 'true'), FILTER_VALIDATE_BOOLEAN)) {
+            return false;
+        }
+        if (PHP_SAPI === 'cli' && env('OCR_CLOUD_ALLOW_CLI', 'false') !== 'true') {
+            return false;
+        }
+        $size = @filesize($filePath);
+        return is_int($size) && $size >= 100 && $size <= 5 * 1024 * 1024;
+    }
+
+    /**
+     * Ekstrak teks melalui OCR.space public API sebagai fallback serverless.
+     */
+    private static function extractViaCloudOcr(string $filePath): string
+    {
+        $raw = @file_get_contents($filePath);
+        if (!is_string($raw) || $raw === '') {
+            return '';
+        }
+
+        $mime = 'image/png';
+        if (class_exists(\finfo::class)) {
+            $finfo = new \finfo(FILEINFO_MIME_TYPE);
+            $detected = $finfo->buffer($raw);
+            if (is_string($detected) && str_starts_with($detected, 'image/')) {
+                $mime = $detected;
+            }
+        }
+
+        $payload = http_build_query([
+            'apikey'            => (string) env('OCR_SPACE_API_KEY', 'helloworld'),
+            'base64Image'       => 'data:' . $mime . ';base64,' . base64_encode($raw),
+            'language'          => 'eng',
+            'OCREngine'         => '2',
+            'scale'             => 'true',
+            'detectOrientation' => 'true',
+            'isOverlayRequired' => 'false',
+        ]);
+
+        $ch = curl_init('https://api.ocr.space/parse/image');
+        if ($ch === false) {
+            return '';
+        }
+
+        curl_setopt_array($ch, [
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => $payload,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT        => 12,
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_USERAGENT      => 'ScamGak/2.4',
+        ]);
+
+        $resp = curl_exec($ch);
+        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if (!is_string($resp) || $resp === '' || $httpCode < 200 || $httpCode >= 300) {
+            return '';
+        }
+
+        $json = json_decode($resp, true);
+        if (!is_array($json) || !empty($json['IsErroredOnProcessing'])) {
+            return '';
+        }
+
+        $parsed = $json['ParsedResults'][0]['ParsedText'] ?? '';
+        return is_string($parsed) ? $parsed : '';
     }
 
     /**
