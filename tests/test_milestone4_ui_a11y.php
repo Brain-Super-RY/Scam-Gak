@@ -190,9 +190,9 @@ $themeInitJs = (string) file_get_contents($rootDir . '/public/assets/js/theme-in
 $checkFormJs = (string) file_get_contents($rootDir . '/public/assets/js/check-form.js');
 
 // layout.php head sequence
-$themeInitPos = strpos($publicLayout, '<script src="/assets/js/theme-init.js"></script>');
-$appCssPos = strpos($publicLayout, '<link rel="stylesheet" href="/assets/css/app.min.css">');
-$checkFormPos = strpos($publicLayout, '<script src="/assets/js/check-form.js" defer></script>');
+$themeInitPos = strpos($publicLayout, '<script src="/assets/js/theme-init.js');
+$appCssPos = strpos($publicLayout, '<link rel="stylesheet" href="/assets/css/app.min.css');
+$checkFormPos = strpos($publicLayout, '<script src="/assets/js/check-form.js');
 $metaThemePos = strpos($publicLayout, 'id="meta-theme-color"');
 
 assertCondition($themeInitPos !== false && $appCssPos !== false && $themeInitPos < $appCssPos,
@@ -206,8 +206,8 @@ assertCondition($checkFormPos !== false && $checkFormPos > $appCssPos,
 );
 
 // admin layout head sequence
-$adminThemeInitPos = strpos($adminLayout, '<script src="/assets/js/theme-init.js"></script>');
-$adminAppCssPos = strpos($adminLayout, '<link rel="stylesheet" href="/assets/css/app.min.css">');
+$adminThemeInitPos = strpos($adminLayout, '<script src="/assets/js/theme-init.js');
+$adminAppCssPos = strpos($adminLayout, '<link rel="stylesheet" href="/assets/css/app.min.css');
 assertCondition($adminThemeInitPos !== false && $adminAppCssPos !== false && $adminThemeInitPos < $adminAppCssPos,
     'theme-init.js is placed BEFORE app.min.css in admin layout'
 );

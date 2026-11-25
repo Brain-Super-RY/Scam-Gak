@@ -53,7 +53,7 @@
         consoleCharStatus.textContent = `${len} karakter`;
       }
       if (consoleInputStatus) {
-        consoleInputStatus.textContent = len === 0 ? 'BELUM ADA INPUT' : 'SIAP DIPERIKSA';
+        consoleInputStatus.textContent = len === 0 ? 'Belum ada input' : 'Siap diperiksa';
       }
       if (clearBtn) clearBtn.hidden = len === 0;
       saveDraft(textarea.value);
@@ -150,7 +150,7 @@
         if (previewUrl) screenshotThumb.src = previewUrl;
         screenshotFilename.textContent = file.name || 'tangkapan-layar.png';
         screenshotPreview.hidden = false;
-        if (consoleInputStatus) consoleInputStatus.textContent = 'MEMINDAI GAMBAR…';
+        if (consoleInputStatus) consoleInputStatus.textContent = 'Memindai gambar…';
         screenshotStatus.textContent = 'Sedang memindai teks dari gambar…';
 
         try {
@@ -216,7 +216,7 @@
           if (extracted) {
             textarea.value = extracted.slice(0, Number(counter?.dataset.max || 2000));
             updateCounter();
-            if (consoleInputStatus) consoleInputStatus.textContent = 'TEKS GAMBAR SIAP';
+            if (consoleInputStatus) consoleInputStatus.textContent = 'Teks gambar siap';
             screenshotStatus.textContent = 'Teks berhasil diekstrak dari gambar — siap diperiksa.';
             showToast('Teks berhasil diekstrak dari gambar');
             if (submit) submit.focus();
@@ -226,7 +226,7 @@
 
           screenshotStatus.textContent = serverMessage || 'Teks belum terbaca otomatis. Anda dapat langsung klik Periksa Sekarang untuk mencoba ulang di server, atau ketik/tempel pesan secara manual.';
           if (consoleInputStatus && textarea.value.trim() === '') {
-            consoleInputStatus.textContent = 'GAMBAR SIAP DIPERIKSA';
+            consoleInputStatus.textContent = 'Gambar siap diperiksa';
           }
           showToast('Gambar dimuat, teks belum terbaca otomatis');
         } finally {

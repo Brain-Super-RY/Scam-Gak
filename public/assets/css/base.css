@@ -1,16 +1,20 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; overflow-x: clip; }
-body { margin: 0; font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; color: var(--color-text); background: var(--color-bg); overflow-x: clip; transition: background .18s ease, color .18s ease; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin: 0; font-family: var(--font-sans); font-size: 1rem; line-height: 1.62; color: var(--color-text); background: var(--color-bg); overflow-x: clip; transition: background .18s ease, color .18s ease; }
+:root[data-theme="dark"] body { line-height: 1.65; letter-spacing: .005em; }
+::selection { background: var(--color-primary-soft); color: var(--color-text); }
 button, input, select, textarea { font-family: inherit; }
-h1, h2, h3 { line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; margin: 0 0 var(--space-3); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
-h1 { font-size: clamp(1.75rem, 4.5vw, 2.35rem); letter-spacing: -0.032em; }
-h2 { font-size: clamp(1.2rem, 3vw, 1.4rem); margin-top: var(--space-6); letter-spacing: -0.02em; }
-p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+input, textarea { caret-color: var(--color-primary); }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.024em; font-weight: 700; margin: 0 0 var(--space-3); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: clamp(1.65rem, 3.2vw, 2.15rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.15rem, 2vw, 1.32rem); margin-top: var(--space-6); letter-spacing: -0.018em; }
+.card > h2:first-child, .narrow > h1:first-child, .panel > h2:first-child { margin-top: 0; }
+p { margin: 0 0 var(--space-4); text-wrap: pretty; max-width: 68ch; }
 ul, ol { margin: 0 0 var(--space-4); padding-left: 1.35em; }
 li + li { margin-top: var(--space-2); }
 a { color: var(--color-link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--color-link-hover); }
 :focus-visible { outline: 3px solid var(--color-link); outline-offset: 3px; border-radius: 4px; }
 [hidden] { display: none !important; }
-[id] { scroll-margin-top: calc(var(--tap) + var(--space-4)); }
+[id] { scroll-margin-top: calc(var(--tap) + var(--space-5)); }
 .icon { flex: none; vertical-align: middle; }

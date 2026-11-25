@@ -10,12 +10,12 @@ $guideBanks = [
 <section aria-labelledby="page-title" class="rescue-page">
     <section class="rescue-hero" aria-labelledby="page-title">
         <div class="rescue-hero-left">
-            <span class="rescue-hero-tag">BANTUAN PENANGANAN PENIPUAN</span>
+            <span class="rescue-hero-tag">Bantuan Penanganan Penipuan</span>
             <h1 id="page-title">Langkah Pengamanan Rekening &mdash; Saya sudah tertipu, harus apa?</h1>
             <p>Jika kejadian baru berlangsung dalam 2 jam terakhir, hubungi bank dan amankan perangkat. Pemulihan dana tidak dapat dijamin.</p>
         </div>
         <div class="rescue-hero-right">
-            <span class="rescue-hero-label">PENGINGAT PENANGANAN</span>
+            <span class="rescue-hero-label">Pengingat Penanganan</span>
             <time class="rescue-hero-time" datetime="PT2H">02:00:00</time>
             <a href="#darurat" class="rescue-hero-cta">Lihat Panduan</a>
         </div>
@@ -51,8 +51,8 @@ $guideBanks = [
 
             <section class="rescue-card" id="cs-script" aria-labelledby="cs-script-title">
                 <h2 id="cs-script-title" class="rescue-card-title">Panduan Bicara ke Customer Service Bank</h2>
-                <span class="badge badge--low">CONTOH KALIMAT RESMI</span>
-                <blockquote class="lead">
+                <span class="badge badge--low">Contoh Kalimat Resmi</span>
+                <blockquote class="cs-script-quote">
                     &ldquo;Halo, saya baru saja menjadi korban penipuan transfer uang. Mohon bantuannya untuk segera memblokir akun m-banking saya dan melakukan penahanan saldo (freeze) pada rekening bank tujuan pelaku.&rdquo;
                 </blockquote>
                 <p class="muted"><strong>Data yang wajib disiapkan di depan Anda:</strong> Nomor rekening Anda, nomor rekening pelaku &amp; bank tujuan, bukti struk mutasi/transfer, dan nomor KTP pelapor.</p>

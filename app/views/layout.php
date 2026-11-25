@@ -2,6 +2,9 @@
 /** @var string $content @var string $title @var string $appName */
 $dbOn = config('app')['db_enabled'];
 $flashes = flash_pull();
+$vTheme = (int) @filemtime(BASE_PATH . '/public/assets/js/theme-init.js');
+$vAppCss = (int) @filemtime(BASE_PATH . '/public/assets/css/app.min.css');
+$vCheckJs = (int) @filemtime(BASE_PATH . '/public/assets/js/check-form.js');
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -13,11 +16,14 @@ $flashes = flash_pull();
     <title><?= e($title) ?> · <?= e($appName) ?></title>
     <meta name="description" content="Tempel pesan, nomor, atau tautan yang mencurigakan. Scam Gak? membantu mengenali tanda-tanda scam dengan bahasa yang mudah dipahami.">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <script src="/assets/js/theme-init.js"></script>
-    <link rel="preload" href="/assets/css/app.min.css" as="style">
-    <link rel="stylesheet" href="/assets/css/app.min.css">
-    <script src="/assets/js/check-form.js" defer></script>
-    <?php $reqUri = $_SERVER['REQUEST_URI'] ?? ''; ?>
+    <script src="/assets/js/theme-init.js?v=<?= $vTheme ?>"></script>
+    <link rel="preload" href="/assets/css/app.min.css?v=<?= $vAppCss ?>" as="style">
+    <link rel="stylesheet" href="/assets/css/app.min.css?v=<?= $vAppCss ?>">
+    <script src="/assets/js/check-form.js?v=<?= $vCheckJs ?>" defer></script>
+    <?php $reqUri = $_SERVER['REQUEST_URI'] ?? ''; $reqPath = parse_url($reqUri, PHP_URL_PATH) ?: '/'; ?>
+    <?php if ($reqPath === '/' || $reqPath === '/periksa'): ?>
+        <link rel="stylesheet" href="/assets/css/home.css?v=<?= filemtime(BASE_PATH . '/public/assets/css/home.css') ?>">
+    <?php endif; ?>
     <?php if (str_starts_with($reqUri, '/hasil')): ?>
         <link rel="stylesheet" href="/assets/css/result.css?v=<?= filemtime(BASE_PATH . '/public/assets/css/result.css') ?>">
     <?php endif; ?>
@@ -49,13 +55,19 @@ $flashes = flash_pull();
             <div class="header-actions">
                 <?php require BASE_PATH . '/app/views/partials/theme-toggle.php'; ?>
                 <?php if ($dbOn && \App\Helpers\Auth::userId() !== null): ?>
-                    <a href="/akun" class="header-user-btn"<?= nav_current('/akun') ?> aria-label="Buka profil pengguna" title="Akun Saya"><?= icon('user', 18) ?></a>
+                    <a href="/akun" class="header-user-btn"<?= nav_current('/akun') ?> aria-label="Buka profil pengguna" title="Akun Saya">
+                        <?= icon('user', 16) ?>
+                        <span class="header-user-label">Akun</span>
+                    </a>
                     <form method="post" action="/keluar" class="inline-form">
                         <?= csrf_field() ?>
-                        <button type="submit" class="link-button">Keluar</button>
+                        <button type="submit" class="header-logout-btn">Keluar</button>
                     </form>
                 <?php else: ?>
-                    <a href="<?= $dbOn ? '/masuk' : '/panduan' ?>" class="header-user-btn"<?= $dbOn ? nav_current('/masuk') : '' ?> aria-label="Buka menu pengguna" title="<?= $dbOn ? 'Masuk Akun' : 'Panduan Pengguna' ?>"><?= icon('user', 18) ?></a>
+                    <a href="<?= $dbOn ? '/masuk' : '/panduan' ?>" class="header-user-btn"<?= $dbOn ? nav_current('/masuk') : '' ?> aria-label="<?= $dbOn ? 'Masuk ke akun' : 'Buka panduan pengguna' ?>" title="<?= $dbOn ? 'Masuk Akun' : 'Panduan Pengguna' ?>">
+                        <?= icon($dbOn ? 'user' : 'book', 16) ?>
+                        <span class="header-user-label"><?= $dbOn ? 'Masuk' : 'Panduan' ?></span>
+                    </a>
                 <?php endif; ?>
             </div>
         </div>
@@ -76,20 +88,25 @@ $flashes = flash_pull();
                         <span class="logo-accent-bar" aria-hidden="true"></span>
                         <span class="footer-brand-name">Scam Gak<span class="logo-qmark">?</span></span>
                     </div>
-                    <p class="footer-desc">Layanan untuk memeriksa indikasi penipuan digital.</p>
+                    <p class="footer-desc">Layanan untuk memeriksa indikasi penipuan digital secara cepat dan terbuka.</p>
+                    <nav class="footer-nav" aria-label="Tautan informasi">
+                        <a href="/panduan">Panduan Darurat</a>
+                        <a href="/tentang">Tentang</a>
+                        <a href="/survei">Survei SUS</a>
+                    </nav>
                 </div>
                 <div class="footer-col">
-                    <h2 class="footer-kicker"><?= icon('shield', 14) ?> PRIVASI &amp; TATA KELOLA</h2>
+                    <h2 class="footer-kicker">Privasi &amp; Tata Kelola</h2>
                     <p class="footer-desc">Protokol Zero-Log: data diproses di memori tanpa penyimpanan identitas pengguna. Sesuai UU PDP No. 27/2022.</p>
                 </div>
                 <div class="footer-col">
-                    <h2 class="footer-kicker">KANAL DARURAT</h2>
+                    <h2 class="footer-kicker">Kanal Darurat</h2>
                     <div class="footer-emergency-card" aria-label="Kanal pengaduan darurat cepat">
                         <span class="footer-emergency-title">IASC OJK &amp; Patroli Siber</span>
                         <a href="tel:157" class="footer-hotline">Hotline: 157 / Satgas PASTI</a>
                         <span class="footer-links">
                             <a href="https://cekrekening.id" target="_blank" rel="noopener noreferrer" data-external-link data-site-name="CekRekening.id (Kementerian Komdigi RI)">cekrekening.id</a>
-                            &bull;
+                            <span aria-hidden="true">&middot;</span>
                             <a href="https://aduankonten.id" target="_blank" rel="noopener noreferrer" data-external-link data-site-name="AduanKonten.id (Kementerian Komdigi RI)">aduankonten.id</a>
                         </span>
                     </div>
@@ -99,8 +116,8 @@ $flashes = flash_pull();
                 <p class="footer-copy">&copy; 2025&ndash;2026 <?= e($appName) ?> &mdash; Inisiatif Keselamatan Digital Publik Indonesia.</p>
                 <div class="footer-status">
                     <span class="footer-status-dot" aria-hidden="true"></span>
-                    <span>Sistem Pemantau Aktif</span>
-                    <span class="footer-version">v2.4.0-public</span>
+                    <span>Sistem pemantau aktif</span>
+                    <span class="footer-version">v2.4.0</span>
                 </div>
             </div>
         </div>

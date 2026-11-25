@@ -14,11 +14,17 @@ $roleLabel = ($admin['role'] ?? '') === 'superadmin' ? 'Superadmin' : 'Administr
     <meta name="robots" content="noindex, nofollow">
     <title><?= e($title) ?> · Admin · <?= e($appName) ?></title>
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <script src="/assets/js/theme-init.js"></script>
-    <link rel="preload" href="/assets/css/app.min.css" as="style">
-    <link rel="stylesheet" href="/assets/css/app.min.css">
-    <link rel="stylesheet" href="/assets/css/admin.css">
-    <script src="/assets/js/check-form.js" defer></script>
+    <?php
+        $vTheme = (int) @filemtime(BASE_PATH . '/public/assets/js/theme-init.js');
+        $vAppCss = (int) @filemtime(BASE_PATH . '/public/assets/css/app.min.css');
+        $vAdminCss = (int) @filemtime(BASE_PATH . '/public/assets/css/admin.css');
+        $vCheckJs = (int) @filemtime(BASE_PATH . '/public/assets/js/check-form.js');
+    ?>
+    <script src="/assets/js/theme-init.js?v=<?= $vTheme ?>"></script>
+    <link rel="preload" href="/assets/css/app.min.css?v=<?= $vAppCss ?>" as="style">
+    <link rel="stylesheet" href="/assets/css/app.min.css?v=<?= $vAppCss ?>">
+    <link rel="stylesheet" href="/assets/css/admin.css?v=<?= $vAdminCss ?>">
+    <script src="/assets/js/check-form.js?v=<?= $vCheckJs ?>" defer></script>
 </head>
 <body class="admin">
     <a class="skip-link" href="#main">Langsung ke isi halaman</a>

@@ -24,12 +24,12 @@ $rescueContacts = [
 <div class="rescue-page">
 <section class="rescue-hero" aria-labelledby="rescue-hero-title">
     <div class="rescue-hero-left">
-        <span class="rescue-hero-tag">BANTUAN PENANGANAN PENIPUAN</span>
+        <span class="rescue-hero-tag">Bantuan Penanganan Penipuan</span>
         <h2 id="rescue-hero-title">Langkah Pengamanan Rekening</h2>
         <p>Jika kejadian baru berlangsung dalam 2 jam terakhir, hubungi bank dan amankan perangkat. Pemulihan dana tidak dapat dijamin.</p>
     </div>
     <div class="rescue-hero-right">
-        <span class="rescue-hero-label">PENGINGAT PENANGANAN</span>
+        <span class="rescue-hero-label">Pengingat Penanganan</span>
         <time class="rescue-hero-time" datetime="PT2H">02:00:00</time>
         <a href="#rescue-steps-title" class="rescue-hero-cta">Lihat Panduan</a>
     </div>

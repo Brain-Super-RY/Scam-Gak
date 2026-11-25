@@ -12,7 +12,7 @@
       "src": "/assets/(.*)",
       "dest": "/public/assets/$1",
       "headers": {
-        "Cache-Control": "public, max-age=604800"
+        "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400"
       }
     },
     {

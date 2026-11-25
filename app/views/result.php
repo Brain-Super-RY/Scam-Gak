@@ -22,21 +22,20 @@ $catLabels = [
 ];
 
 $scaleSeverity = $levelKey === 'high' ? 'Tinggi' : ($levelKey === 'medium' ? 'Sedang' : 'Rendah');
-$scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium' ? 'RISIKO SEDANG' : 'RISIKO RENDAH');
+$scorePillText = $levelKey === 'high' ? 'Risiko Tinggi' : ($levelKey === 'medium' ? 'Risiko Sedang' : 'Risiko Rendah');
 ?>
 
-<!-- Audit Header / Monospace Meta Banner (Figma Frame 2) -->
+<!-- Ringkasan Audit -->
 <div class="result-audit-bar">
     <div class="result-audit-left">
         <div class="result-audit-icon-box" aria-hidden="true">
             <?= icon('shield', 18) ?>
         </div>
         <div class="sidebar-title-group">
-            <span class="audit-tag">RINGKASAN PEMERIKSAAN</span>
-            <span class="audit-ref">REF: #SCAM-ID-<?= date('Ym') ?>-<?= substr(md5((string) ($result['check_id'] ?? $result['id'] ?? time())), 0, 5) ?></span>
+            <span class="audit-tag">Ringkasan Pemeriksaan</span>
+            <span class="audit-ref">REF #SCAM-<?= date('Ym') ?>-<?= substr(md5((string) ($result['check_id'] ?? $result['id'] ?? time())), 0, 5) ?></span>
         </div>
     </div>
-    <span class="audit-status-badge">HASIL PEMERIKSAAN</span>
 </div>
 
 <!-- Layout Grid: Asymmetric Bento Stream (Figma Frame 2) -->
@@ -52,12 +51,12 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                     <div class="result-hero-content">
                         <div class="sidebar-title-group">
                             <span class="badge badge--<?= e($levelKey) ?>">
-                                <?= icon($level['icon'], 14) ?> <?= strtoupper(e($level['label'])) ?>
+                                <?= icon($level['icon'], 14) ?> <?= e($level['label']) ?>
                             </span>
                             <?php if (isset($result['nb_prob']) && $result['nb_prob'] !== null): ?>
                                 <span class="result-meta-pill">Probabilitas ML: <?= e(number_format((float) $result['nb_prob'], 1, ',', '.')) ?>%</span>
                             <?php else: ?>
-                                <span class="result-meta-pill">Analisis Hibrida • 20 Aturan</span>
+                                <span class="result-meta-pill">Analisis Hibrida &middot; 20 Aturan</span>
                             <?php endif; ?>
                         </div>
                         <p class="result-kicker">Hasil Pemeriksaan</p>
@@ -69,9 +68,9 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                         <?php endif; ?>
                     </div>
 
-                    <!-- Score Widget (Figma Frame 2) -->
+                    <!-- Score Widget -->
                     <div class="result-score-widget result-score-widget--<?= e($levelKey) ?>">
-                        <span class="result-score-label">SKOR RISIKO</span>
+                        <span class="result-score-label">Skor Risiko</span>
                         <div class="result-score-display">
                             <span class="result-score-val"><?= $score ?></span>
                             <span class="result-score-max">/100</span>
@@ -117,13 +116,13 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
             </div>
         </section>
 
-        <!-- Section - Peringatan Darurat Tahan Transfer (Khusus Orang Tua / Orang Awam - Option C) -->
-        <?php if ($score >= 60 || !empty($entities['accounts']) || (!empty($result['modus_category']) && in_array($result['modus_category'], ['transfer', 'penyamaran', 'tautan'], true))): ?>
+        <!-- Section - Peringatan Darurat Tahan Transfer (ditampilkan jika tidak ada file APK agar tidak bertumpuk) -->
+        <?php if (empty($entities['files']) && ($score >= 60 || !empty($entities['accounts']) || (!empty($result['modus_category']) && in_array($result['modus_category'], ['transfer', 'penyamaran', 'tautan'], true)))): ?>
             <section class="apk-emergency-card senior-emergency-banner" role="alert" aria-labelledby="senior-alert-title">
                 <div class="apk-emergency-head">
                     <span class="entity-badge entity-badge--danger"><?= icon('shield', 20) ?></span>
                     <div>
-                        <strong id="senior-alert-title">⚠️ TUNGGU! JANGAN TRANSFER UANG DULU!</strong>
+                        <strong id="senior-alert-title">Tunggu! Jangan transfer uang dulu</strong>
                         <p class="muted">Pesan ini mengandung indikasi desakan darurat atau penipuan. Lakukan 3 langkah ini sekarang:</p>
                     </div>
                 </div>
@@ -199,7 +198,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                         <span class="sidebar-accent-bar" aria-hidden="true"></span>
                         <h2 id="steps-title">Langkah yang disarankan</h2>
                     </div>
-                    <span class="rescue-tag">LANGKAH AWAL</span>
+                    <span class="rescue-tag">Langkah Awal</span>
                 </div>
                 <p class="muted">Sebelum membalas pesan, pertimbangkan langkah berikut:</p>
 
@@ -241,7 +240,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                         <span class="sidebar-accent-bar" aria-hidden="true"></span>
                         <h2 id="steps-title">Langkah yang disarankan</h2>
                     </div>
-                    <span class="rescue-tag">PENCEGAHAN</span>
+                    <span class="rescue-tag">Pencegahan</span>
                 </div>
                 <p class="muted">Meskipun belum ditemukan tanda scam, tetap lakukan tindakan pencegahan berikut:</p>
 
@@ -377,14 +376,14 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                 <?php foreach ($entities['accounts'] as $acc): ?>
                     <div class="entity-box entity-rekening-box">
                         <div class="sidebar-card-header">
-                            <span class="entity-mono-label">NOMOR REKENING</span>
+                            <span class="entity-mono-label">Nomor Rekening</span>
                             <span class="badge badge--warning">Perlu Verifikasi</span>
                         </div>
                         <div class="entity-rekening-num-row">
                             <strong class="entity-acc-num"><?= e($acc['number']) ?></strong>
                             <span class="badge badge--bank"><?= e($acc['bank']) ?></span>
                         </div>
-                        <p class="entity-rekening-owner muted"><?= e($acc['bank']) ?> • a/n <?= e($acc['owner'] ?? 'Pribadi') ?></p>
+                        <p class="entity-rekening-owner muted"><?= e($acc['bank']) ?> &middot; a/n <?= e($acc['owner'] ?? 'Pribadi') ?></p>
                         <div class="entity-actions-grid">
                             <a href="<?= e($acc['check_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn--small btn--primary entity-link-btn" data-external-link data-site-name="CekRekening.id (Kementerian Komdigi RI)">
                                 <span><?= icon('shield', 14) ?> Cek di CekRekening.id</span>
@@ -400,7 +399,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
             <?php else: ?>
                 <div class="entity-box entity-rekening-box">
                     <div class="sidebar-card-header">
-                        <span class="entity-mono-label">DATABASE REKENING</span>
+                        <span class="entity-mono-label">Database Rekening</span>
                         <span class="badge badge--low">Siaga</span>
                     </div>
                     <p class="muted">Belum ada nomor rekening terindikasi dalam input pesan ini.</p>
@@ -422,7 +421,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                 <?php foreach ($entities['files'] as $f): ?>
                     <div class="entity-box entity-apk-box">
                         <div class="sidebar-card-header">
-                            <span class="entity-mono-label entity-mono-label--danger">BERKAS BERBAHAYA</span>
+                            <span class="entity-mono-label entity-mono-label--danger">Berkas Berbahaya</span>
                             <span class="badge badge--high">APK Berisiko</span>
                         </div>
                         <div class="entity-apk-filename-box">
@@ -445,7 +444,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
                     ?>
                     <div class="entity-box entity-url-box <?= $isDanger ? 'entity-url-box--danger' : '' ?>">
                         <div class="sidebar-card-header">
-                            <span class="entity-mono-label">TAUTAN WEB</span>
+                            <span class="entity-mono-label">Tautan Web</span>
                             <span class="badge badge--<?= $isDanger ? 'high' : ($isOfficial ? 'low' : 'warning') ?>"><?= e($u['label']) ?></span>
                         </div>
                         <code class="entity-code"><?= e($u['url']) ?></code>
@@ -464,7 +463,7 @@ $scorePillText = $levelKey === 'high' ? 'RISIKO TINGGI' : ($levelKey === 'medium
             <!-- Cluster Distribution Card (Figma Frame 2) -->
             <div class="entity-box entity-cluster-box">
                 <div class="sidebar-card-header">
-                    <span class="entity-mono-label">DISTRIBUSI MODUS SERUPA</span>
+                    <span class="entity-mono-label">Distribusi Modus Serupa</span>
                     <span class="cluster-source muted">Database IASC</span>
                 </div>
                 <div class="cluster-bars">

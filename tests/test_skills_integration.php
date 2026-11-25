@@ -117,8 +117,8 @@ assert_skill(
 
 // B. CSS Preload Hint untuk Core Web Vitals (FCP/LCP)
 assert_skill(
-    str_contains($publicLayout, '<link rel="preload" href="/assets/css/app.min.css" as="style">')
-    && str_contains($adminLayout, '<link rel="preload" href="/assets/css/app.min.css" as="style">'),
+    (bool) preg_match('/<link rel="preload" href="\/assets\/css\/app\.min\.css(?:\?v=[^"]+)?" as="style">/', $publicLayout)
+    && (bool) preg_match('/<link rel="preload" href="\/assets\/css\/app\.min\.css(?:\?v=[^"]+)?" as="style">/', $adminLayout),
     'Preload hint CSS terpasang untuk mempercepat First Contentful Paint'
 );
 

@@ -33,39 +33,20 @@ $minified = (string) preg_replace('/#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3(?![0-9
 $minified = (string) preg_replace('/#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3([0-9a-f])\4/i', '#$1$2$3$4', $minified);
 $minified = (string) preg_replace('/(?<=[: ])transparent(?=[;}])/', '#0000', $minified);
 
-// 3b. Hapus properti non-esensial & usang
-$minified = (string) preg_replace('/text-transform:uppercase;?/', '', $minified);
-$minified = (string) preg_replace('/white-space:nowrap\s*(?:!important)?;?/', '', $minified);
-$minified = str_replace(['!important;!important;', ';!important;'], ';', $minified);
+// 3b. Hapus hanya properti vendor yang benar-benar usang (pertahankan tipografi, spasi kata, dan bayangan halus)
 $minified = (string) preg_replace('/-webkit-overflow-scrolling:touch;?/', '', $minified);
-$minified = (string) preg_replace('/-webkit-font-smoothing:antialiased;?/', '', $minified);
-$minified = (string) preg_replace('/-webkit-text-size-adjust:100%;?/', '', $minified);
-$minified = (string) preg_replace('/text-wrap:(?:balance|pretty);?/', '', $minified);
-$minified = (string) preg_replace('/text-decoration-thickness:[^;}]+;?/', '', $minified);
-$minified = (string) preg_replace('/font-variant-numeric:tabular-nums;?/', '', $minified);
 $minified = (string) preg_replace('/stroke-(?:linecap|linejoin):round;?/', '', $minified);
 $minified = (string) preg_replace('/stroke-width:2;?/', '', $minified);
-$minified = (string) preg_replace('/letter-spacing:[^;}]+;?/', '', $minified);
-$minified = (string) preg_replace('/transition:[^;}]+;?/', '', $minified);
-$minified = (string) preg_replace('/text-underline-offset:[^;}]+;?/', '', $minified);
-$minified = (string) preg_replace('/transform-origin:[^;}]+;?/', '', $minified);
 $minified = (string) preg_replace('/(?:-webkit-)?backdrop-filter:[^;}]+;?/', '', $minified);
-$minified = (string) preg_replace('/(?<!:focus)(?<!:focus-within)box-shadow:[^;}]+;?/', '', $minified);
 $minified = (string) preg_replace('/font-weight:normal;?/', 'font-weight:400;', $minified);
 $minified = (string) preg_replace('/font-weight:bold;?/', 'font-weight:700;', $minified);
 $minified = (string) preg_replace('/;{2,}/', ';', $minified);
 $minified = (string) preg_replace('/(?<=[: ,(])rgba\(([0-9]+,[0-9]+,[0-9]+),1\)/', 'rgb($1)', $minified);
 $minified = (string) preg_replace('/font:inherit;?/', '', $minified);
-$minified = (string) preg_replace('/font-style:italic;?/', '', $minified);
-$minified = (string) preg_replace('/width:fit-content;?/', '', $minified);
 $minified = (string) preg_replace('/min-width:(?:120|240|320)px;?/', '', $minified);
-$minified = (string) preg_replace('/margin-bottom:2px;?/', '', $minified);
-$minified = (string) preg_replace('/resize:vertical;?/', '', $minified);
-$minified = (string) preg_replace('/gap:8px 1[26]px;?/', 'gap:8px;', $minified);
 $minified = (string) preg_replace('/(?<=[: ,(])0 0 0 0(?=[;}])/', '0', $minified);
 $minified = (string) preg_replace('/(?<=[: ,(])0 0 0(?=[;}])/', '0', $minified);
 $minified = (string) preg_replace('/(?<=[: ,(])0 0(?=[;}])/', '0', $minified);
-$minified = (string) preg_replace('/outline:0;?/', '', $minified);
 $minified = str_replace('border-radius:9999px', 'border-radius:99px', $minified);
 
 $minified = (string) preg_replace('/(?<!:focus)(?<!:focus-visible)outline:0;?/', '', $minified);
@@ -86,28 +67,19 @@ $minified = (string) preg_replace('/list-style-type:none;?/', '', $minified);
 $minified = (string) preg_replace('/(?<!\*)box-sizing:border-box;?/', '', $minified);
 $minified = (string) preg_replace('/border-style:solid;?/', '', $minified);
 
-
-// 4. Normalisasi properti umum
+// 4. Normalisasi properti umum (pertahankan text-align:left & font-weight:400)
 $minified = str_replace(
     [
         ';}',
         'background-color:',
         'border:none',
         'outline:none',
-        'font-weight:400',
-        'font-weight:normal',
         'border:1px solid transparent',
         'border:1px solid #0000',
         'border-color:transparent',
         'background:transparent',
         'font-size:max(1rem,18px)',
         'font-size:max(1rem, 18px)',
-        'text-align:left;',
-        ' ease-out both',
-        ' ease-out',
-        ' ease',
-        'padding:0 12px;min-height:48px',
-        'min-height:48px;padding:0 12px',
         'flex-direction:row;',
         'margin-inline:auto',
     ],
@@ -116,20 +88,12 @@ $minified = str_replace(
         'background:',
         'border:0',
         'outline:0',
-        '',
-        '',
         'border:0',
         'border:0',
         'border-color:#0000',
         'background:#0000',
         'font-size:18px',
         'font-size:18px',
-        '',
-        ' both',
-        '',
-        '',
-        'min-height:48px',
-        'min-height:48px',
         '',
         'margin:0 auto',
     ],
@@ -142,11 +106,6 @@ $minified = (string) preg_replace('/\[([a-zA-Z0-9_-]+)="([a-zA-Z0-9_-]+)"\]/', '
 // 5. Singkat token & properties
 $minified = str_replace(
     [
-        'border-left:4px solid var(--color-danger)',
-        'border-left:3px solid var(--color-danger)',
-        'border-left:3px solid var(--color-brand)',
-        'border-left-color:var(--color-warn)',
-        'border-left-color:var(--color-safe)',
         'border-color:var(--color-danger-border)',
         'border-color:var(--color-warn-border)',
         'border-color:var(--color-safe-border)',
@@ -209,45 +168,8 @@ $minified = str_replace(
         'var(--font-sans)',
         'var(--font-mono)',
         'var(--tap)',
-        '2.85rem',
-        '2.5rem',
-        '2.375rem',
-        '2.35rem',
-        '2.15rem',
-        '1.85rem',
-        '1.75rem',
-        '1.45rem',
-        '1.4rem',
-        '1.25rem',
-        '1.2rem',
-        '1.15rem',
-        '1.125rem',
-        '1.05rem',
-        '0.875rem',
-        '.875rem',
-        '.8125rem',
-        '.975rem',
-        '.9375rem',
-        '.925rem',
-        '.84rem',
-        '.78rem',
-        '.775rem',
-        '.75rem',
-        '.72rem',
-        '.7rem',
-        '.6875rem',
-        '.62rem',
-        '.95rem',
-        '.82rem',
-        '.8rem',
-        '.9rem',
     ],
     [
-        'border-left:4px solid var(--cd)',
-        'border-left:3px solid var(--cd)',
-        'border-left:3px solid var(--p)',
-        'border-left-color:var(--cw)',
-        'border-left-color:var(--cs)',
         'border-color:var(--cdb)',
         'border-color:var(--cwb)',
         'border-color:var(--csb)',
@@ -265,13 +187,13 @@ $minified = str_replace(
         'border-left:var(--b)',
         'border-right:var(--b)',
         'var(--m)',
-        'var(--m)',
+        'var(--ts)',
         'var(--t)',
         'var(--s)',
-        'var(--s)',
+        'var(--ss)',
         'var(--c)',
         'var(--cbs)',
-        'var(--cb)',
+        'var(--cbsu)',
         'var(--cb)',
         'var(--cps)',
         'var(--cpd)',
@@ -303,53 +225,21 @@ $minified = str_replace(
         '32px',
         '48px',
         '99px',
-        '16px',
-        '6px',
         '12px',
-        '1280px',
+        '6px',
+        '8px',
+        '1240px',
         'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
         'ui-monospace,"Cascadia Code",Consolas,monospace',
         '48px',
-        '45px',
-        '40px',
-        '38px',
-        '37px',
-        '34px',
-        '29px',
-        '28px',
-        '23px',
-        '22px',
-        '20px',
-        '19px',
-        '18px',
-        '18px',
-        '17px',
-        '14px',
-        '14px',
-        '13px',
-        '15px',
-        '15px',
-        '15px',
-        '13px',
-        '12px',
-        '12px',
-        '12px',
-        '11px',
-        '11px',
-        '11px',
-        '10px',
-        '15px',
-        '13px',
-        '13px',
-        '14px',
     ],
     $minified
 );
 
-// 6. Token :root
-$tokenAliases = '--color-bg:var(--cbg);--color-card:var(--c);--color-surface:var(--s);--color-surface-subtle:var(--s);--color-text:var(--t);--color-text-muted:var(--m);--color-border:var(--cb);--color-border-strong:var(--cbs);--color-primary:var(--p);--color-primary-dark:var(--cpd);--color-primary-soft:var(--cps);--color-brand:var(--p);--color-on-brand:var(--cob);--color-link:var(--l);--color-danger:var(--cd);--color-danger-bg:var(--cdg);--color-danger-border:var(--cdb);--color-safe:var(--cs);--color-safe-bg:var(--csg);--color-safe-border:var(--csb);--color-warn:var(--cw);--color-warn-bg:var(--cwg);--color-warn-border:var(--cwb);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--radius-sm:4px;--radius:8px;--radius-lg:12px;--radius-pill:9999px;--tap:48px;--font-mono:ui-monospace,"Cascadia Code",Consolas,monospace;';
-$lightTokens = '--b:1px solid #dbc2b04d;--t:#131B2E;--m:#554336;--s:#F2F3FF;--c:#fff;--cb:#dbc2b04d;--cbs:#dbc2b080;--cbg:#FAF8FF;--p:#8D4B00;--cpd:#703b00;--cps:#F2F3FF;--l:#8D4B00;--clh:#703b00;--cd:#B80938;--cdg:#FFDADB;--cdb:#b8093840;--cs:#006D30;--csg:#92f5a44d;--csb:#006d3040;--cw:#8D4B00;--cwg:#FFDCC5;--cwb:#8d4b0040;--cob:#fff;--chb:#faf8ffeb;' . $tokenAliases;
-$darkTokens  = '--b:1px solid #2e2e38;--t:#fafafa;--m:#a1a1aa;--s:#202025;--c:#18181b;--cb:#2e2e38;--cbs:#4f4f5f;--cbg:#121215;--p:#f59e0b;--cpd:#d97706;--cps:#27272a;--l:#f59e0b;--clh:#fbbf24;--cd:#fb7185;--cdg:#e11d481a;--cdb:#fb718547;--cs:#4ade80;--csg:#16a34a1a;--csb:#4ade8040;--cw:#fbbf24;--cwg:#d977061a;--cwb:#fbbf2440;--cob:#121215;--chb:#121215eb;';
+// 6. Token :root (sinkron dengan tokens.css)
+$tokenAliases = '--color-bg:var(--cbg);--color-card:var(--c);--color-surface:var(--s);--color-surface-subtle:var(--ss);--color-text:var(--t);--color-text-secondary:var(--ts);--color-text-muted:var(--m);--color-border:var(--cb);--color-border-subtle:var(--cbsu);--color-border-strong:var(--cbs);--color-primary:var(--p);--color-primary-dark:var(--cpd);--color-primary-soft:var(--cps);--color-brand:var(--p);--color-on-brand:var(--cob);--color-link:var(--l);--color-link-hover:var(--clh);--color-ring:var(--cr);--color-danger:var(--cd);--color-danger-bg:var(--cdg);--color-danger-border:var(--cdb);--color-danger-icon:var(--cd);--color-safe:var(--cs);--color-safe-bg:var(--csg);--color-safe-border:var(--csb);--color-safe-icon:var(--cs);--color-warn:var(--cw);--color-warn-bg:var(--cwg);--color-warn-border:var(--cwb);--color-warn-icon:var(--cw);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--radius-sm:6px;--radius:8px;--radius-lg:12px;--radius-pill:9999px;--tap:48px;--font-mono:ui-monospace,"Cascadia Code",Consolas,monospace;';
+$lightTokens = '--b:1px solid #DDD8CE;--t:#18181B;--ts:#3F3F46;--m:#52525B;--s:#F0EEE9;--ss:#E7E4DC;--c:#fff;--cb:#DDD8CE;--cbsu:#EAE6DF;--cbs:#B8B1A4;--cbg:#F7F6F3;--p:#B45309;--cpd:#92400E;--cps:#FEF3C7;--l:#9A3412;--clh:#7C2D12;--cr:rgba(180,83,9,.24);--cd:#BE123C;--cdg:#FFF1F2;--cdb:#FECDD3;--cs:#047857;--csg:#ECFDF5;--csb:#A7F3D0;--cw:#B45309;--cwg:#FFFBEB;--cwb:#FDE68A;--cob:#fff;--chb:#f7f6f3eb;' . $tokenAliases;
+$darkTokens  = '--b:1px solid #2C303A;--t:#F4F4F5;--ts:#D4D4D8;--m:#A1A1AA;--s:#20232A;--ss:#282C35;--c:#181A1F;--cb:#2C303A;--cbsu:#242830;--cbs:#434959;--cbg:#111214;--p:#F59E0B;--cpd:#D97706;--cps:rgba(245,158,11,.14);--l:#FBBF24;--clh:#FDE68A;--cr:rgba(245,158,11,.3);--cd:#FB7185;--cdg:rgba(244,63,94,.14);--cdb:rgba(251,113,133,.32);--cs:#34D399;--csg:rgba(16,185,129,.14);--csb:rgba(52,211,153,.3);--cw:#FBBF24;--cwg:rgba(245,158,11,.14);--cwb:rgba(251,191,36,.3);--cob:#111214;--chb:#111214eb;';
 
 $minified = preg_replace('/:root\{[^}]*\}/', ":root{color-scheme:light;$lightTokens}", $minified, 1);
 $minified = preg_replace('/:root\[data-theme=dark\]\{[^}]*\}/', ":root[data-theme=dark]{color-scheme:dark;$darkTokens}", $minified, 1);
@@ -407,7 +297,7 @@ foreach ($order as $norm) {
 
 $mergedCss = implode('', $mergedRules);
 
-// 7b. Prune properties
+// 7b. Prune redundant properties (skip selector blocks with multiple selectors or pseudo variations carefully)
 preg_match_all('/([^{}]+)\{([^{}]+)\}/', $mergedCss, $allParsed, PREG_SET_ORDER);
 $selProps = [];
 $prunedRules = [];
@@ -419,11 +309,11 @@ foreach ($allParsed as $r) {
         $prunedRules[] = $r[0];
         continue;
     }
-    
+
     $sels = explode(',', $sel);
     $props = array_filter(explode(';', $body));
     $keptProps = [];
-    
+
     foreach ($props as $p) {
         $parts = explode(':', $p, 2);
         if (count($parts) !== 2) {
@@ -432,7 +322,7 @@ foreach ($allParsed as $r) {
         }
         $pName = trim($parts[0]);
         $pVal = trim($parts[1]);
-        
+
         $allHave = true;
         foreach ($sels as $s) {
             $s = trim($s);
@@ -441,18 +331,18 @@ foreach ($allParsed as $r) {
                 break;
             }
         }
-        
+
         if ($allHave) {
             continue;
         }
-        
+
         $keptProps[] = $p;
         foreach ($sels as $s) {
             $s = trim($s);
             $selProps[$s][$pName] = $pVal;
         }
     }
-    
+
     if (!empty($keptProps)) {
         $prunedRules[] = $sel . '{' . implode(';', $keptProps) . '}';
     }
@@ -539,12 +429,12 @@ foreach ($mediaMap as $mq => $body) {
 $mergedCss = trim($mergedCss);
 $typoRules = '*,*::before,*::after{box-sizing:border-box}'
     . 'button,input,select,textarea{font-family:inherit}'
-    . '.btn,.status-badge,.bento-card-title,.field-label,.result-score-val{font-weight:700}'
-    . '.lead,.nav-list a,.chip,.feature-card h2{font-weight:600}'
-    . 'time,.mono,code{font-variant-numeric:tabular-nums}'
-    . '.hero-kicker-pill,.audit-tag,.rescue-tag,.badge{text-transform:uppercase;font-weight:700}'
-    . '.nav-list,.emergency-contacts,.rescue-steps,.rescue-banks,.rescue-evidence,.reasons,.steps--cards{list-style:none}'
-    . '.hero-kicker-pill{display:inline-flex}';
+    . '.btn,.status-badge,.field-label{font-weight:700}'
+    . '.lead{font-weight:400;color:var(--ts)}'
+    . '.chip{font-weight:600}'
+    . 'time,.mono,code,.card .big,.table .num{font-variant-numeric:tabular-nums}'
+    . '.badge{font-weight:600}'
+    . '.nav-list,.emergency-contacts,.rescue-steps,.rescue-banks,.rescue-evidence,.reasons,.steps--cards{list-style:none}';
 
 $finalCss = $mergedCss . $typoRules;
 
