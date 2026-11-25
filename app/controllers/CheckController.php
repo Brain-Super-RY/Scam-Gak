@@ -53,7 +53,7 @@ final class CheckController
             $extracted = OcrReader::extractText($tmpName);
             $extractedText = clean_text($extracted, $cfg['max_input']);
             if ($extractedText === '') {
-                flash_set('error', 'Teks pada gambar tidak terbaca otomatis. Pastikan tangkapan layar cukup jelas atau tempel teks pesan secara manual.');
+                flash_set('error', OcrReader::lastError() ?? 'Teks pada gambar tidak terbaca otomatis. Pastikan tangkapan layar cukup jelas atau tempel teks pesan secara manual.');
                 View::redirect('/');
             }
             $text = $extractedText;
@@ -254,7 +254,7 @@ final class CheckController
                 echo json_encode([
                     'success' => false,
                     'text'    => '',
-                    'message' => 'Tidak ditemukan teks yang terbaca pada gambar tersebut. Pastikan teks terlihat jelas dan tidak buram.'
+                    'message' => OcrReader::lastError() ?? 'Tidak ditemukan teks yang terbaca pada gambar tersebut. Pastikan teks terlihat jelas dan tidak buram.'
                 ], JSON_UNESCAPED_UNICODE);
                 return;
             }

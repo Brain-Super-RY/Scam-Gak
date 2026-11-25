@@ -14,6 +14,13 @@ namespace App\Helpers;
  */
 final class OcrReader
 {
+    private static ?string $lastError = null;
+
+    public static function lastError(): ?string
+    {
+        return self::$lastError;
+    }
+
     /**
      * Ekstrak teks dari berkas gambar.
      *
@@ -22,6 +29,8 @@ final class OcrReader
      */
     public static function extractText(string $filePath): string
     {
+        self::$lastError = null;
+
         if (!is_file($filePath) || !is_readable($filePath)) {
             return '';
         }
@@ -83,46 +92,59 @@ final class OcrReader
             }
         }
 
-        $payload = http_build_query([
-            'apikey'            => (string) env('OCR_SPACE_API_KEY', 'helloworld'),
-            'base64Image'       => 'data:' . $mime . ';base64,' . base64_encode($raw),
-            'language'          => 'eng',
-            'OCREngine'         => '2',
-            'scale'             => 'true',
-            'detectOrientation' => 'true',
-            'isOverlayRequired' => 'false',
-        ]);
+        $apiKey = (string) env('OCR_SPACE_API_KEY', 'helloworld');
+        $dataUri = 'data:' . $mime . ';base64,' . base64_encode($raw);
 
-        $ch = curl_init('https://api.ocr.space/parse/image');
-        if ($ch === false) {
-            return '';
+        foreach (['2', '1'] as $engine) {
+            $payload = http_build_query([
+                'apikey'            => $apiKey,
+                'base64Image'       => $dataUri,
+                'language'          => 'eng',
+                'OCREngine'         => $engine,
+                'isOverlayRequired' => 'false',
+            ]);
+
+            $ch = curl_init('https://api.ocr.space/parse/image');
+            if ($ch === false) {
+                return '';
+            }
+
+            curl_setopt_array($ch, [
+                CURLOPT_POST           => true,
+                CURLOPT_POSTFIELDS     => $payload,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CONNECTTIMEOUT => 5,
+                CURLOPT_TIMEOUT        => 10,
+                CURLOPT_SSL_VERIFYPEER => true,
+                CURLOPT_USERAGENT      => 'ScamGak/2.4',
+            ]);
+
+            $resp = curl_exec($ch);
+            $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            if ($httpCode === 429) {
+                self::$lastError = 'Layanan OCR awan sedang padat sementara. Coba lagi beberapa detik lagi atau tempel teks pesan secara manual.';
+                return '';
+            }
+
+            if (!is_string($resp) || $resp === '' || $httpCode < 200 || $httpCode >= 300) {
+                continue;
+            }
+
+            $json = json_decode($resp, true);
+            if (!is_array($json) || !empty($json['IsErroredOnProcessing'])) {
+                continue;
+            }
+
+            $parsed = (string) ($json['ParsedResults'][0]['ParsedText'] ?? '');
+            $parsed = (string) preg_replace('/^\[Note:[^\]]*\]\s*/im', '', $parsed);
+            if (trim($parsed) !== '') {
+                return $parsed;
+            }
         }
 
-        curl_setopt_array($ch, [
-            CURLOPT_POST           => true,
-            CURLOPT_POSTFIELDS     => $payload,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_CONNECTTIMEOUT => 5,
-            CURLOPT_TIMEOUT        => 12,
-            CURLOPT_SSL_VERIFYPEER => true,
-            CURLOPT_USERAGENT      => 'ScamGak/2.4',
-        ]);
-
-        $resp = curl_exec($ch);
-        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
-
-        if (!is_string($resp) || $resp === '' || $httpCode < 200 || $httpCode >= 300) {
-            return '';
-        }
-
-        $json = json_decode($resp, true);
-        if (!is_array($json) || !empty($json['IsErroredOnProcessing'])) {
-            return '';
-        }
-
-        $parsed = $json['ParsedResults'][0]['ParsedText'] ?? '';
-        return is_string($parsed) ? $parsed : '';
+        return '';
     }
 
     /**
