@@ -27,6 +27,7 @@ storage/logs/*
 *.log
 
 # Archives & Temporary Build Dumps
+deliverables/
 *.zip
 *.tar.gz
 *.rar
